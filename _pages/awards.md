@@ -6,14 +6,14 @@ entries_name: awards.log
 entries:
   - when: 2019–now
     title: Reviewer for AI conferences
-    what: NeurIPS 2021–2025; ICLR 2022–2025; ICML 2023–2026; ACL 2021–2025.
-  - when: 2022
+    what: NeurIPS 2021–2025; ICLR 2022–2026; ICML 2023–2026; ACL 2021–2026.
+  - when: Jan–Dec 2022
     title: 2021 Singapore Data Science Consortium (SDSC) Dissertation Research Award
     what: For innovative and impactful thesis work by PhD students in data science.
   - when: Nov 2022
     title: NeurIPS Student Scholar Award
     what: For PhD students with first-authored papers at NeurIPS 2022, New Orleans.
-  - when: 2019
+  - when: 2019–2023
     title: A*STAR Computing and Information Science (ACIS) Scholarship
     what: Fully funded by A*STAR to pursue the doctorate at NTU Singapore.
   - when: Sep 2019

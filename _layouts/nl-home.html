@@ -2,7 +2,7 @@
 layout: nl-base
 ---
 {%- comment -%}
-  Homepage. Front matter (see _pages/home.md): heading, role, org, org_url.
+  Homepage. Front matter (see _pages/home.md): heading, role, role_sep, org, org_url.
   The page body is the bio. Blogs come from _posts, publications from
   _publications, experience and changelog from _data/.
 {%- endcomment -%}
@@ -12,7 +12,7 @@ layout: nl-base
   <section class="hero wrap" aria-labelledby="name">
     <div class="hero-text">
       <h1 id="name">{{ page.heading | default: page.title }}</h1>
-      <p class="role">{{ page.role }}{% if page.org %} · <a href="{{ page.org_url }}">{{ page.org }}</a>{% endif %}</p>
+      <p class="role">{{ page.role }}{% if page.org %} {{ page.role_sep | default: "·" }} <a href="{{ page.org_url }}">{{ page.org }}</a>{% endif %}</p>
       <div class="bio">{{ content }}</div>
       <nav class="brackets" aria-label="Profiles">
         {%- for l in site.nightlab.links %}<a href="{{ l.url | relative_url }}">{{ l.title }}</a>{% endfor -%}

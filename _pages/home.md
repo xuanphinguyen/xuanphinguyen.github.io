@@ -3,13 +3,14 @@ layout: nl-home
 permalink: /
 title: Xuan-Phi Nguyen
 heading: Xuan-Phi Nguyen
-role: senior research scientist
-org: salesforce ai research
-org_url: https://www.salesforceairesearch.com/
+role: Research
+role_sep: "@"
+org: Prime Intellect
+org_url: https://www.primeintellect.ai/
 description: "Xuan-Phi Nguyen: research scientist working on reinforcement learning for language-model agents, evaluation, and efficient large-scale training."
 redirect_from:
   - /about/
   - /about.html
 ---
 
-Hi, I’m Phi. I work on **reinforcement learning for language-model agents**: how they reason, verify each other and work together, and the **distributed-training systems** that make that efficient. Before this I led SeaLLMs at Alibaba DAMO and did a PhD at NTU Singapore.
+Hi, I’m Phi. I work on **reinforcement learning for language-model agents**: long-horizon agentic training, agents that collaborate and verify each other, and the **training systems** that make it efficient. Before Prime Intellect I built SFR-RL and SFR-DeepResearch at Salesforce AI Research, led SeaLLMs at Alibaba, and did a PhD at NTU Singapore.

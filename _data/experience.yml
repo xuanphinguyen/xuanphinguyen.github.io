@@ -1,21 +1,25 @@
 # Homepage "Experience" section, newest first.
-- when: 2024–now
+- when: 2026–now
+  org: Prime Intellect
+  role: Senior Research Scientist
+  what: "Training INTELLECT-4 and INTELLECT-5. Reinforcement learning for large-scale, long-horizon agentic training across infrastructure, inference, quantization, data, stability and reward shaping; research on agent collaboration, collective intelligence and low-precision training."
+- when: 2024–2026
   org: Salesforce AI Research
   role: Senior Research Scientist
-  what: "Reasoning agents, agentic RL and efficient large-scale training: SFR-DeepResearch, SFR-RL, SFR-VibeTrain, MoE training. Earlier led SFR-RAG."
+  what: "Built SFR-RL, full-parameter RL training for agents at 120B–1T parameters and 1M context, whose Mixture-of-Parallelisms pipeline runs up to 8x faster than FSDP2. Also built SFR-VibeTrain and SFR-DeepResearch, and drove SFR-RAG."
 - when: 2023–2024
   org: Alibaba DAMO Academy
   role: Senior Algorithm Engineer, Research
-  what: Led SeaLLMs, the first open state-of-the-art LLMs for Southeast Asian languages.
+  what: Led SeaLLMs, the first open large language models for Southeast Asian languages, surpassing GPT-3.5 in those languages.
 - when: 2021, 2022
   org: Meta AI (FAIR)
   role: Research Intern
   what: Unsupervised and speech-to-speech translation (ICLR 2022, ICASSP 2023).
 - when: "2019"
-  org: Salesforce Research
-  role: NLP Research Intern
-  what: Tree-structured attention (ICLR 2020).
+  org: Salesforce AI Research
+  role: AI Research Intern
+  what: Tree-structured attention for the Transformer (ICLR 2020).
 - when: 2019–2023
   org: Nanyang Technological University
   role: PhD, Computer Science & AI
-  what: "Advised by Shafiq Joty. Thesis: unsupervised learning and multilingual models."
+  what: "Advised by Shafiq Joty. Thesis: Improving Neural Machine Translation: Data-Centric Approaches."
