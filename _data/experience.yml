@@ -1,7 +1,7 @@
 # Homepage "Experience" section, newest first.
 - when: 2026–now
   org: Prime Intellect
-  role: Senior Research Scientist
+  role: Senior Research Engineer
   what: "Training INTELLECT-4 and INTELLECT-5. Reinforcement learning for large-scale, long-horizon agentic training across infrastructure, inference, quantization, data, stability and reward shaping; research on agent collaboration, collective intelligence and low-precision training."
 - when: 2024–2026
   org: Salesforce AI Research

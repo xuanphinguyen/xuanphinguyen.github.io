@@ -12,7 +12,7 @@ Personal site, built by GitHub Pages with Jekyll. The look is the **Night Lab** 
 | Experience | `_data/experience.yml` |
 | Changelog | `_data/news.yml` |
 | Research threads (publication filters) | `_data/topics.yml` |
-| A paper | its file in `_publications/`: `short`, `venue_short`, `year`, `topic`, `first`, `selected` (shows under "selected work"), `blurb`, `link` |
+| A paper | its file in `_publications/`: `short`, `venue_short`, `year`, `topic`, `first_author`, `selected` (shows under "selected work"), `blurb`, `link` |
 | Awards, service and talks | `entries:` in `_pages/awards.md`, `_pages/contributions.md` |
 | Styles | `assets/css/nightlab.css` (theme), `assets/css/figures.css` (figures) |
 | Layouts | `_layouts/nl-*.html`, `_includes/nl/` |

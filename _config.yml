@@ -130,16 +130,16 @@ author:
 nightlab:
   wordmark: "~/xuan-phi-nguyen"
   author: Xuan-Phi Nguyen
-  cv: /files/xuanphinguyen_resume_july_3.pdf
+  cv: /files/xuanphinguyen_cv.pdf
   nav:
     - { title: blogs, url: "/#blogs" }
     - { title: publications, url: "/#papers" }
     - { title: experience, url: "/#experience" }
-    - { title: cv, url: /files/xuanphinguyen_resume_july_3.pdf }
+    - { title: cv, url: /files/xuanphinguyen_cv.pdf }
   links:   # the [bracketed] links under the homepage bio
     - { title: scholar, url: "https://scholar.google.com/citations?user=HN8VxX4AAAAJ&hl=en" }
     - { title: linkedin, url: "https://www.linkedin.com/in/xuanphinguyen" }
-    - { title: cv, url: /files/xuanphinguyen_resume_july_3.pdf }
+    - { title: cv, url: /files/xuanphinguyen_cv.pdf }
     - { title: rss, url: /feed.xml }
   footer:
     - { title: awards, url: /awards/ }
@@ -151,7 +151,7 @@ nightlab:
   search_links:   # extra entries in the ⌘K palette (kind: link | go)
     - { title: Google Scholar, sub: citations and full list, url: "https://scholar.google.com/citations?user=HN8VxX4AAAAJ&hl=en", x: papers citations }
     - { title: LinkedIn, sub: linkedin.com/in/xuanphinguyen, url: "https://www.linkedin.com/in/xuanphinguyen" }
-    - { title: CV (PDF), sub: curriculum vitae, url: /files/xuanphinguyen_resume_july_3.pdf, x: resume }
+    - { title: CV (PDF), sub: curriculum vitae, url: /files/xuanphinguyen_cv.pdf, x: resume }
     - { title: Email, sub: nxphi47@gmail.com, url: "mailto:nxphi47@gmail.com", x: contact mail }
     - { kind: go, title: Blogs, sub: jump to section, url: "/#blogs", x: notes writing posts }
     - { kind: go, title: Publications, sub: all papers, url: /publications/, x: papers selected work }

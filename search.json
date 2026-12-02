@@ -15,7 +15,7 @@ sitemap: false
 {%- endfor %}
 {%- for p in pubs %}
   {%- assign t = site.data.topics | where: "key", p.topic | first %}
-  {%- capture sub %}{{ p.venue_short | default: p.venue }}{% if p.first %} · first author{% endif %}{% endcapture %}
+  {%- capture sub %}{{ p.venue_short | default: p.venue }}{% if p.first_author %} · first author{% endif %}{% endcapture %}
   {%- capture kw %}{{ p.short }} {{ p.blurb }} {{ t.label }} {{ p.year }}{% endcapture %}
   {%- assign href = p.link | default: p.url | relative_url %}
   {"k": "paper", "t": {{ p.title | jsonify }}, "s": {{ sub | strip | jsonify }}, "url": {{ href | jsonify }}, "x": {{ kw | strip | jsonify }}},
