@@ -20,7 +20,7 @@
 <ul class="pubs" data-pubs data-default="{{ default }}" data-limit="{{ include.limit | default: 0 }}" aria-live="polite">
   {%- for p in pubs %}
   {%- assign t = site.data.topics | where: "key", p.topic | first %}
-  <li data-topic="{{ p.topic }}"{% if p.selected %} data-selected{% endif %}><span class="y">{% if p.year %}{{ p.year }}{% else %}{{ p.date | date: "%Y" }}{% endif %}</span><span class="first"{% if p.first_author %} title="First or co-first author"{% endif %}>{% if p.first_author %}●<span class="sr-only"> first author</span>{% endif %}</span><a class="ti" href="{{ p.link | default: p.url | relative_url }}">{{ p.title }}</a><span class="v">{{ p.venue_short | default: p.venue }}</span><span class="tp"><span class="tdot t-{{ p.topic }}">{{ t.short }}</span></span></li>
+  <li data-topic="{{ p.topic }}"{% if p.selected %} data-selected{% endif %}><span class="y">{% if p.year %}{{ p.year }}{% else %}{{ p.date | date: "%Y" }}{% endif %}</span><span class="first"{% if p.first_author %} title="First or co-first author"{% endif %}>{% if p.first_author %}●<span class="sr-only"> first author</span>{% endif %}</span><a class="ti" href="{{ p.link | default: p.url | relative_url }}" target="_blank" rel="noopener">{{ p.title }}</a><span class="v">{{ p.venue_short | default: p.venue }}</span><span class="tp"><span class="tdot t-{{ p.topic }}">{{ t.short }}</span></span></li>
   {%- endfor %}
 </ul>
 <div class="pubs-more"><button class="btn" type="button" data-pubs-toggle aria-expanded="false" hidden>show all</button></div>

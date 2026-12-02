@@ -48,6 +48,9 @@ card:                                   # optional figure on the homepage panel
 - Margin notes: `<sup class="sn-ref"><a href="#sn1" id="sn1-ref">1</a></sup>` in the text, then
   `<aside class="sidenote" id="sn1"><sup>1</sup> Note text.</aside>` after the paragraph.
 - A post published elsewhere: give it `external_url`, `redirect_to` (same URL) and `source`, and no body.
+- `featured: true` keeps a post as the big panel on the homepage even when newer posts exist.
+- `thumb: /assets/posts/<slug>/image.png` (+ `thumb_alt`) shows a picture when a row in the Blogs list expands on hover.
+- `date_label: "2026"` replaces the month shown for a post whose exact date is unknown; the filename date still sets its order.
 
 ---
 

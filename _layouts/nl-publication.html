@@ -11,7 +11,7 @@ layout: nl-base
   </header>
   {%- if page.citation %}<p class="pub-cite">{{ page.citation }}</p>{% endif %}
   {%- if paper contains "http" %}
-  <nav class="brackets" aria-label="Links"><a href="{{ paper }}">paper</a><a href="{{ site.author.googlescholar }}">scholar</a></nav>
+  <nav class="brackets" aria-label="Links"><a href="{{ paper }}" target="_blank" rel="noopener">paper</a><a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">scholar</a></nav>
   {%- endif %}
   <div class="page-body">
 {{ content }}

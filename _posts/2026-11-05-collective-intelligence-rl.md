@@ -5,6 +5,7 @@ dek: "A good multi-agent harness can make a good model collaborate better. It ca
 description: "Train a whole swarm of agents as one rollout with one reward. With no roles or workflows given, swarms learn to spawn helpers, split work and check each other."
 tags: [RL, Multi-agent, Agents]
 minutes: 9
+featured: true
 interactive: true
 math: true
 scripts:

@@ -3,11 +3,13 @@ layout: nl-base
 ---
 {%- comment -%}
   Homepage. Front matter (see _pages/home.md): heading, role, role_sep, org, org_url.
-  The page body is the bio. Blogs come from _posts, publications from
+  The page body is the bio. Blogs come from _posts (a post with `featured: true`
+  is the big panel; otherwise the newest), publications from
   _publications, experience and changelog from _data/.
 {%- endcomment -%}
 {%- assign posts = site.posts | where_exp: "p", "p.hidden != true" -%}
-{%- assign latest = posts.first -%}
+{%- assign pinned = posts | where: "featured", true | first -%}
+{%- assign latest = pinned | default: posts.first -%}
 <main id="main">
   <section class="hero wrap" aria-labelledby="name">
     <div class="hero-text">
@@ -27,7 +29,8 @@ layout: nl-base
     {%- endif %}
     {%- if posts.size > 1 %}
     <ol class="blog-list" aria-label="More blogs">
-      {%- for post in posts offset: 1 %}
+      {%- for post in posts %}
+      {%- if post.url == latest.url %}{% continue %}{% endif %}
       {% include nl/blog-row.html post=post %}
       {%- endfor %}
     </ol>

@@ -1,7 +1,8 @@
-{%- comment -%} One older post as a compact row that expands on hover or keyboard focus. {%- endcomment -%}
+{%- comment -%} One post as a compact row that expands on hover or keyboard focus.
+  Optional front matter: date_label (shown instead of the month), thumb + thumb_alt (image in the expanded row). {%- endcomment -%}
 {%- assign p = include.post -%}
 {%- assign href = p.external_url | default: p.url | relative_url -%}
 <li><a class="blog-row" href="{{ href }}">
-  <span class="b-head"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %Y" }}</time><span class="b-title">{{ p.title }}</span><span class="b-src">{% if p.source %}{{ p.source }} ↗{% endif %}</span></span>
-  <span class="b-more"><span class="b-inner"><span class="b-dek">{{ p.dek | default: p.excerpt | strip_html | truncatewords: 40 }}</span><span class="b-tags">{% for t in p.tags %}<span class="tag">{{ t | downcase }}</span>{% endfor %}<span class="b-go">read →</span></span></span></span>
+  <span class="b-head"><time datetime="{{ p.date | date_to_xmlschema }}">{% if p.date_label %}{{ p.date_label }}{% else %}{{ p.date | date: "%b %Y" }}{% endif %}</time><span class="b-title">{{ p.title }}</span><span class="b-src">{% if p.source %}{{ p.source }} ↗{% endif %}</span></span>
+  <span class="b-more"><span class="b-inner{% if p.thumb %} has-thumb{% endif %}">{% if p.thumb %}<img class="b-thumb" src="{{ p.thumb | relative_url }}" alt="{{ p.thumb_alt | escape }}" width="640" height="320" decoding="async">{% endif %}<span class="b-dek">{{ p.dek | default: p.excerpt | strip_html | truncatewords: 40 }}</span><span class="b-tags">{% for t in p.tags %}<span class="tag">{{ t | downcase }}</span>{% endfor %}<span class="b-go">read →</span></span></span></span>
 </a></li>
