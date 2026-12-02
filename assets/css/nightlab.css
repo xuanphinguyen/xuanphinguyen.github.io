@@ -445,9 +445,10 @@ pre.code .copy:hover { color: var(--ink); border-color: var(--muted); opacity: 1
 .page .brackets { margin: 16px 0 26px; }
 
 /* blog row thumbnail, revealed with the rest of the expanded row */
-.b-inner.has-thumb { grid-template-columns: 92px minmax(0, 1fr) 200px; }
-.b-inner.has-thumb .b-thumb { grid-column: 3; grid-row: 1 / span 2; align-self: start; width: 200px; height: auto; aspect-ratio: 2 / 1; object-fit: contain; margin-top: 8px; padding: 4px; background: var(--raised); border: 1px solid var(--rule); border-radius: 10px; }
+.b-inner.has-thumb { grid-template-columns: 92px minmax(0, 1fr) 180px; grid-template-rows: auto 1fr; }
+.b-inner.has-thumb .b-tags { align-self: start; }
+.b-inner.has-thumb .b-thumb { grid-column: 3; grid-row: 1 / span 2; align-self: start; width: 180px; height: auto; margin-top: 8px; padding: 6px; background: #fff; border: 1px solid var(--rule); border-radius: 10px; }
 @media (max-width: 680px) {
   .b-inner.has-thumb { grid-template-columns: minmax(0, 1fr); }
-  .b-inner.has-thumb .b-thumb { grid-column: 1; grid-row: auto; width: min(100%, 280px); }
+  .b-inner.has-thumb .b-thumb { grid-column: 1; grid-row: auto; width: min(100%, 240px); }
 }
