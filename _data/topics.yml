@@ -1,0 +1,20 @@
+# Research threads, in the order the publication filter shows them.
+# Each publication's front matter sets `topic:` to one of these keys.
+- key: agents
+  label: Agents & reinforcement learning
+  short: agents & rl
+- key: eval
+  label: Evaluation & verification
+  short: evaluation
+- key: systems
+  label: Efficient large-scale training
+  short: systems
+- key: rag
+  label: Faithful & domain-adapted LLMs
+  short: faithful llms
+- key: multi
+  label: Multilingual LLMs & translation
+  short: multilingual
+- key: arch
+  label: Attention, structure & parsing
+  short: structure

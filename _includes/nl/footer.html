@@ -1,0 +1,10 @@
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© {{ site.time | date: "%Y" }} Xuan-Phi Nguyen · built with jekyll on github pages</span>
+    <nav aria-label="Footer">
+      {%- for item in site.nightlab.footer %}
+      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</footer>

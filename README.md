@@ -1,3 +1,56 @@
+# xuanphinguyen.github.io
+
+Personal site, built by GitHub Pages with Jekyll. The look is the **Night Lab** theme
+(light by default, dark toggle). The original academicpages notes follow below.
+
+## Editing the site
+
+| To change | Edit |
+| --- | --- |
+| Bio, role line | `_pages/home.md` |
+| Top nav, profile links, footer, ⌘K search shortcuts | `nightlab:` block in `_config.yml` |
+| Experience | `_data/experience.yml` |
+| Changelog | `_data/news.yml` |
+| Research threads (publication filters) | `_data/topics.yml` |
+| A paper | its file in `_publications/`: `short`, `venue_short`, `year`, `topic`, `first`, `selected` (shows under "selected work"), `blurb`, `link` |
+| Awards, service and talks | `entries:` in `_pages/awards.md`, `_pages/contributions.md` |
+| Styles | `assets/css/nightlab.css` (theme), `assets/css/figures.css` (figures) |
+| Layouts | `_layouts/nl-*.html`, `_includes/nl/` |
+
+## Writing a blog
+
+Add `_posts/YYYY-MM-DD-slug.md`. It appears at `/blog/slug/`, at the top of the homepage
+Blogs section, in the search palette and in `/feed.xml`.
+
+```yaml
+---
+title: My result
+kicker: Research note · Topic           # small line above the title
+dek: One-sentence summary shown under the title and on the homepage.
+tags: [RL, Agents]
+math: true                              # loads KaTeX
+scripts: [/assets/posts/my-result/data.js]   # data your figures read
+hero: { fig: swarm, attrs: { compact: "true", height: "104" }, caption: "..." }
+stats:
+  - { v: "0.39 → 0.97", l: "what the number means" }
+card:                                   # optional figure on the homepage panel
+  fig: swarm
+  attrs: { compact: "true", height: "96" }
+  caption: live figure from the post
+---
+```
+
+- Math: `$$x$$` inline, `$$ … $$` on its own lines for a display equation.
+- Sections: every `## Heading` becomes a numbered entry in the post's contents list.
+- Figures: `<figure class="fig fig-wide"><div data-fig="penalty"></div><figcaption>…</figcaption></figure>`.
+  Built-in figures live in `assets/js/figures.js` (`swarm`, `penalty`, `evals`, `group`, `topology`, `spark`);
+  add new ones there and register them in `REG`. Colors come from `--fx-*` tokens, so they follow the theme.
+- Margin notes: `<sup class="sn-ref"><a href="#sn1" id="sn1-ref">1</a></sup>` in the text, then
+  `<aside class="sidenote" id="sn1"><sup>1</sup> Note text.</aside>` after the paragraph.
+- A post published elsewhere: give it `external_url`, `redirect_to` (same URL) and `source`, and no body.
+
+---
+
 A Github Pages template for academic websites. This was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License. See LICENSE.md.
 
 I think I've got things running smoothly and fixed some major bugs, but feel free to file issues or make pull requests if you want to improve the generic template / theme.

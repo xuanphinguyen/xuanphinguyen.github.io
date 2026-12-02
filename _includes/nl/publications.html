@@ -1,0 +1,26 @@
+{%- comment -%}
+  Publication list with one row of filters: "selected work", "all", then topics.
+  Params: default = selected | all | <topic key>; limit = rows shown before
+  "show all" (0 = no limit). Rows are plain HTML; assets/js/nightlab.js filters them.
+  Per-paper fields live in each _publications/ file's front matter:
+  short, venue_short, year, topic, first, selected, blurb, link.
+{%- endcomment -%}
+{%- assign pubs = site.publications | sort: "date" | reverse -%}
+{%- assign default = include.default | default: "all" -%}
+{%- assign n_selected = site.publications | where: "selected", true | size -%}
+<div class="chips" role="group" aria-label="Filter publications" data-pub-chips>
+  <button type="button" class="chip" data-filter="selected" aria-pressed="{% if default == 'selected' %}true{% else %}false{% endif %}">selected work <span class="n">{{ n_selected }}</span></button>
+  <button type="button" class="chip" data-filter="all" aria-pressed="{% if default == 'all' %}true{% else %}false{% endif %}">all <span class="n">{{ site.publications.size }}</span></button>
+  {%- for t in site.data.topics %}
+  {%- assign n = site.publications | where: "topic", t.key | size %}
+  <button type="button" class="chip" data-filter="{{ t.key }}" aria-pressed="{% if default == t.key %}true{% else %}false{% endif %}"><span class="tdot t-{{ t.key }}"></span>{{ t.short }} <span class="n">{{ n }}</span></button>
+  {%- endfor %}
+</div>
+<p class="legend-first"><b>●</b> first or co-first author</p>
+<ul class="pubs" data-pubs data-default="{{ default }}" data-limit="{{ include.limit | default: 0 }}" aria-live="polite">
+  {%- for p in pubs %}
+  {%- assign t = site.data.topics | where: "key", p.topic | first %}
+  <li data-topic="{{ p.topic }}"{% if p.selected %} data-selected{% endif %}><span class="y">{{ p.year | default: p.date | date: "%Y" }}</span><span class="first"{% if p.first %} title="First or co-first author"{% endif %}>{% if p.first %}●<span class="sr-only"> first author</span>{% endif %}</span><a class="ti" href="{{ p.link | default: p.url | relative_url }}">{{ p.title }}</a><span class="v">{{ p.venue_short | default: p.venue }}</span><span class="tp"><span class="tdot t-{{ p.topic }}">{{ t.short }}</span></span></li>
+  {%- endfor %}
+</ul>
+<div class="pubs-more"><button class="btn" type="button" data-pubs-toggle aria-expanded="false" hidden>show all</button></div>

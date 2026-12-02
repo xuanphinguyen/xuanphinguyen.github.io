@@ -1,21 +1,7 @@
 ---
-layout: archive
-title: "Publications"
+layout: nl-page
+title: Publications
 permalink: /publications/
-author_profile: true
+publications: true
+dek: "All papers, newest first. Filter by thread, or see <a href=\"https://scholar.google.com/citations?user=HN8VxX4AAAAJ&hl=en\">Google Scholar</a> for citations. * marks equal contribution in the author lists."
 ---
-
-<!-- {% if author.googlescholar %} -->
-You can also find my articles on <u><a href="{{author.googlescholar}}">my Google Scholar profile</a>.</u>
-<!-- {% endif %} -->
-
-{% include base_path %}
-
-All papers have been subject to peer review unless indicated otherwise. *indicates equal contributions.
-
-Click on a paper to view its short summary.
-
-{% for post in site.publications reversed %}
-  {% include archive-single.html %}
-{% endfor %}
-

@@ -1,0 +1,155 @@
+/* Shared figure components. Every color and font comes from a --fx-* token,
+   so each theme restyles the same figures by setting those tokens.
+   Defaults below are only a fallback. */
+:root {
+  --fx-ink: #10151e;
+  --fx-ink-2: #455065;
+  --fx-muted: #737d91;
+  --fx-grid: #eaedf3;
+  --fx-axis: #d9dee7;
+  --fx-surface: #ffffff;
+  --fx-wash: rgba(16, 21, 30, .04);
+  --fx-accent: #4537c0;
+  --fx-s1: #2a78d6;
+  --fx-s2: #eb6834;
+  --fx-a1: #1baf7a;
+  --fx-a2: #e09600;
+  --fx-a3: #d9568a;
+  --fx-pos: var(--fx-accent);
+  --fx-neg: #b5361f;
+  --fx-tip-bg: var(--fx-ink);
+  --fx-tip-ink: var(--fx-surface);
+  --fx-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fx-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fx-radius: 8px;
+}
+
+.fx { font-family: var(--fx-sans); color: var(--fx-ink); }
+.fx-svg { display: block; overflow: visible; max-width: 100%; }
+.fx-svg text { font-family: var(--fx-sans); }
+.fx-chart { position: relative; min-height: 40px; }
+.fx-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* axes */
+.fx-grid { stroke: var(--fx-grid); stroke-width: 1; }
+.fx-axis { stroke: var(--fx-axis); stroke-width: 1; }
+.fx-tick { fill: var(--fx-muted); font: 400 10.5px var(--fx-mono); }
+.fx-cross { stroke: var(--fx-muted); stroke-width: 1; }
+.fx-cursor { stroke: var(--fx-ink-2); stroke-width: 1; }
+.fx-hit { fill: transparent; cursor: crosshair; touch-action: pan-y; }
+
+/* series */
+.fx-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.fx-line.s1 { stroke: var(--fx-s1); }
+.fx-line.s2 { stroke: var(--fx-s2); }
+.fx-line.acc { stroke: var(--fx-accent); }
+.fx-line.ref { stroke: var(--fx-muted); stroke-width: 1.5; }
+.fx-area.acc { fill: var(--fx-accent); opacity: .1; }
+.fx-dot { stroke: var(--fx-surface); stroke-width: 2; }
+.fx-dot.s1 { fill: var(--fx-s1); }
+.fx-dot.s2 { fill: var(--fx-s2); }
+.fx-dot.acc { fill: var(--fx-accent); }
+.fx-dot.ref { fill: var(--fx-muted); }
+.fx-endlbl { fill: var(--fx-ink-2); font: 500 11px var(--fx-mono); }
+.fx-leader { stroke: var(--fx-axis); stroke-width: 1; }
+
+/* legend */
+.fx-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font: 400 .82rem/1.4 var(--fx-sans); color: var(--fx-ink-2); }
+.fx-key { display: inline-flex; align-items: center; gap: 7px; }
+.fx-key::before { content: ""; width: 16px; height: 2.5px; border-radius: 2px; background: var(--k, var(--fx-muted)); }
+.fx-key.s1 { --k: var(--fx-s1); } .fx-key.s2 { --k: var(--fx-s2); } .fx-key.acc { --k: var(--fx-accent); } .fx-key.ref { --k: var(--fx-muted); }
+.fx-key.box::before { width: 9px; height: 9px; border-radius: 2px; }
+.fx-key.dot::before { width: 8px; height: 8px; border-radius: 50%; }
+
+/* controls */
+.fx-ctrl { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; margin: 0 0 10px; font: 400 .88rem var(--fx-sans); color: var(--fx-ink-2); }
+.fx-ctrl label { display: inline-flex; align-items: center; gap: 10px; }
+.fx-ctrl input[type=range] { width: 150px; accent-color: var(--fx-accent); }
+.fx-ctrl output { font: 500 .9rem var(--fx-mono); color: var(--fx-ink); min-width: 2.4em; }
+.fx-readout { margin: 10px 0 0; font: 400 .93rem/1.55 var(--fx-sans); color: var(--fx-ink-2); max-width: 70ch; }
+.fx-readout b { color: var(--fx-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; font: 400 .82rem var(--fx-sans); color: var(--fx-muted); }
+.fx-btn { font: 500 .8rem var(--fx-sans); color: var(--fx-ink); background: var(--fx-surface); border: 1px solid var(--fx-axis); border-radius: 999px; padding: 5px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.fx-btn:hover { border-color: var(--fx-ink-2); }
+.fx-btn:focus-visible, .fx-ctrl input:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 2px; }
+.fx-clock { font: 500 .8rem var(--fx-mono); color: var(--fx-ink-2); font-variant-numeric: tabular-nums; }
+
+/* tooltip */
+.fx-tip { position: fixed; z-index: 60; pointer-events: none; background: var(--fx-tip-bg); color: var(--fx-tip-ink); font: 400 .78rem/1.45 var(--fx-sans); padding: 7px 9px; border-radius: 6px; max-width: 300px; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.fx-tip b { font-weight: 600; }
+.fx-tip .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.fx-tip[hidden] { display: none; }
+
+/* swarm strip */
+.fx-lane { stroke: var(--c); stroke-width: 1; opacity: .35; }
+.fx-lane-bg { fill: color-mix(in srgb, var(--c) 10%, transparent); }
+.fx-lane-bg.child { fill: color-mix(in srgb, var(--c) 5%, transparent); stroke: color-mix(in srgb, var(--c) 45%, transparent); stroke-dasharray: 3 3; }
+.fx-lane-name { fill: var(--fx-ink); font: 500 12px var(--fx-mono); }
+.fx-lane-sub { fill: var(--fx-muted); font: 400 10.5px var(--fx-sans); }
+.fx-tickm { stroke: var(--c); stroke-width: 1.3; opacity: .7; }
+.fx-msg { fill: none; stroke: var(--c); stroke-width: 1.3; opacity: .85; }
+.fx-msg.reply { opacity: .35; stroke-width: 1.1; }
+.fx-msg.spawn { stroke-width: 2.6; stroke-linecap: round; opacity: 1; }
+.fx-msg-end { fill: var(--c); }
+.fx-board { fill: var(--c); stroke: var(--fx-surface); stroke-width: 1.5; }
+.fx-hitp { fill: none; stroke: transparent; stroke-width: 12; pointer-events: stroke; cursor: pointer; }
+.fx-hitr { fill: transparent; cursor: default; }
+.fx-ghost { opacity: .16; pointer-events: none; }
+.fx-playhead { stroke: var(--fx-ink); stroke-width: 1.2; }
+.fx-playhead-t { fill: var(--fx-ink); font: 500 10.5px var(--fx-mono); }
+
+/* GRPO group diagram */
+.fx-g-task { fill: var(--fx-ink); }
+.fx-g-task-t { fill: var(--fx-surface); font: 500 12px var(--fx-mono); }
+.fx-g-fan { stroke: var(--fx-axis); stroke-width: 1.2; fill: none; stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset .7s ease; }
+.fx-g-tile { fill: var(--fx-surface); stroke: var(--fx-axis); stroke-width: 1; opacity: 0; transition: opacity .35s ease; }
+.fx-g-agent { fill: var(--c); opacity: 0; transition: opacity .35s ease; }
+.fx-g-link { stroke: var(--fx-axis); stroke-width: 1; opacity: 0; transition: opacity .35s ease; }
+.fx-g-lbl { fill: var(--fx-muted); font: 400 10.5px var(--fx-mono); opacity: 0; transition: opacity .35s ease; }
+.fx-g-track { fill: var(--fx-grid); opacity: 0; transition: opacity .35s ease; }
+.fx-g-fill { fill: var(--fx-ink-2); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.fx-g-val { fill: var(--fx-ink); font: 500 11px var(--fx-mono); opacity: 0; transition: opacity .3s ease; }
+.fx-g-mean { stroke: var(--fx-ink); stroke-width: 1.2; stroke-dasharray: 900; stroke-dashoffset: 900; transition: stroke-dashoffset .9s ease; }
+.fx-g-mean-t { fill: var(--fx-ink); font: 500 11px var(--fx-mono); opacity: 0; transition: opacity .3s ease .5s; }
+.fx-g-adv { transform-box: fill-box; transform: scaleY(0); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.fx-g-adv.pos { fill: var(--fx-pos); transform-origin: 50% 100%; }
+.fx-g-adv.neg { fill: var(--fx-neg); transform-origin: 50% 0%; }
+.fx-g-zero { stroke: var(--fx-axis); stroke-width: 1; opacity: 0; transition: opacity .3s ease; }
+.fx-g-rowlbl { fill: var(--fx-ink-2); font: 400 11px var(--fx-sans); }
+.fx-g-run .fx-g-agent { animation: fx-pulse 1s ease-in-out infinite; }
+.fx-g .st1 .fx-g-fan { stroke-dashoffset: 0; }
+.fx-g .st2 .fx-g-tile, .fx-g .st2 .fx-g-agent, .fx-g .st2 .fx-g-link, .fx-g .st2 .fx-g-lbl, .fx-g .st2 .fx-g-track { opacity: 1; }
+.fx-g .st3 .fx-g-fill { transform: scaleY(1); }
+.fx-g .st3 .fx-g-val { opacity: 1; }
+.fx-g .st4 .fx-g-mean { stroke-dashoffset: 0; }
+.fx-g .st4 .fx-g-mean-t, .fx-g .st4 .fx-g-zero { opacity: 1; }
+.fx-g .st5 .fx-g-adv { transform: scaleY(1); }
+.fx-g .st5 .fx-g-val.adv { opacity: 1; }
+.fx-g .fx-g-val.adv { opacity: 0; }
+@keyframes fx-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* topology diagrams */
+.fx-topo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 640px) { .fx-topo { grid-template-columns: minmax(0, 1fr); } }
+.fx-topo h4 { margin: 0 0 2px; font: 600 .95rem/1.3 var(--fx-sans); color: var(--fx-ink); }
+.fx-topo p { margin: 0 0 8px; font: 400 .84rem/1.45 var(--fx-sans); color: var(--fx-muted); }
+.fx-t-box { fill: var(--fx-surface); stroke: var(--fx-ink-2); stroke-width: 1.4; }
+.fx-t-lbl { fill: var(--fx-ink); font: 500 12px var(--fx-mono); }
+.fx-t-note { fill: var(--fx-muted); font: 400 11px var(--fx-sans); }
+.fx-t-edge { stroke: var(--fx-ink-2); stroke-width: 1.3; fill: none; }
+.fx-t-head { fill: var(--fx-ink-2); }
+.fx-t-agent { fill: var(--fx-surface); stroke: var(--c); stroke-width: 2.2; }
+.fx-t-agent.child { fill: color-mix(in srgb, var(--c) 14%, var(--fx-surface)); stroke-width: 1.5; }
+.fx-t-spawn { stroke: var(--c); stroke-width: 2.2; fill: none; }
+.fx-t-msg { stroke: var(--fx-accent); stroke-width: 1.2; fill: none; opacity: .65; }
+.fx-t-board { fill: color-mix(in srgb, var(--fx-accent) 9%, var(--fx-surface)); stroke: var(--fx-accent); stroke-width: 1.2; }
+.fx-t-boardw { stroke: var(--fx-accent); stroke-width: 1; stroke-dasharray: 3 3; fill: none; opacity: .7; }
+.fx-t-pulse { fill: var(--fx-accent); }
+.fx-t-pulse.down { fill: var(--fx-ink); }
+
+/* sparkline */
+.fx-spark { display: block; width: 100%; overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-g *, .fx-g-run .fx-g-agent { transition: none !important; animation: none !important; }
+}

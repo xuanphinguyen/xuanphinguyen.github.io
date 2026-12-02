@@ -1,0 +1,30 @@
+---
+layout: nl-base
+---
+{%- comment -%}
+  Simple page (awards, service, publications). Front matter: title, dek,
+  entries (list of when / title / what, shown as a log), entries_name,
+  publications: true to show the full filterable publication list.
+{%- endcomment -%}
+<main id="main" class="page wrap">
+  <header class="page-head">
+    <h1>{{ page.title }}</h1>
+    {%- if page.dek %}<p class="page-dek">{{ page.dek }}</p>{% endif %}
+  </header>
+  <div class="page-body">
+{{ content }}
+  </div>
+  {%- if page.entries %}
+  <div class="term">
+    <div class="term-cmd"><span>$</span> cat {{ page.entries_name | default: "entries.log" }}</div>
+    <ol class="exp">
+      {%- for e in page.entries %}
+      <li><span class="when">{{ e.when }}</span><div><span class="org">{{ e.title }}</span>{% if e.what %}<p>{{ e.what }}</p>{% endif %}</div></li>
+      {%- endfor %}
+    </ol>
+  </div>
+  {%- endif %}
+  {%- if page.publications %}
+  <div data-pub-block>{% include nl/publications.html default="all" limit=0 %}</div>
+  {%- endif %}
+</main>

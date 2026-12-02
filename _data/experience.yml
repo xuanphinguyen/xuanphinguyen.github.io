@@ -1,0 +1,21 @@
+# Homepage "Experience" section, newest first.
+- when: 2024–now
+  org: Salesforce AI Research
+  role: Senior Research Scientist
+  what: "Reasoning agents, agentic RL and efficient large-scale training: SFR-DeepResearch, SFR-RL, SFR-VibeTrain, MoE training. Earlier led SFR-RAG."
+- when: 2023–2024
+  org: Alibaba DAMO Academy
+  role: Senior Algorithm Engineer, Research
+  what: Led SeaLLMs, the first open state-of-the-art LLMs for Southeast Asian languages.
+- when: 2021, 2022
+  org: Meta AI (FAIR)
+  role: Research Intern
+  what: Unsupervised and speech-to-speech translation (ICLR 2022, ICASSP 2023).
+- when: "2019"
+  org: Salesforce Research
+  role: NLP Research Intern
+  what: Tree-structured attention (ICLR 2020).
+- when: 2019–2023
+  org: Nanyang Technological University
+  role: PhD, Computer Science & AI
+  what: "Advised by Shafiq Joty. Thesis: unsupervised learning and multilingual models."

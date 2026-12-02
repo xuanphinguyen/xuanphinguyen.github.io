@@ -1,0 +1,68 @@
+---
+layout: nl-base
+---
+{%- comment -%}
+  Homepage. Front matter (see _pages/home.md): heading, role, org, org_url.
+  The page body is the bio. Blogs come from _posts, publications from
+  _publications, experience and changelog from _data/.
+{%- endcomment -%}
+{%- assign posts = site.posts | where_exp: "p", "p.hidden != true" -%}
+{%- assign latest = posts.first -%}
+<main id="main">
+  <section class="hero wrap" aria-labelledby="name">
+    <div class="hero-text">
+      <h1 id="name">{{ page.heading | default: page.title }}</h1>
+      <p class="role">{{ page.role }}{% if page.org %} · <a href="{{ page.org_url }}">{{ page.org }}</a>{% endif %}</p>
+      <div class="bio">{{ content }}</div>
+      <nav class="brackets" aria-label="Profiles">
+        {%- for l in site.nightlab.links %}<a href="{{ l.url | relative_url }}">{{ l.title }}</a>{% endfor -%}
+      </nav>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="blogs" aria-labelledby="h-blogs">
+    <div class="sec-head"><h2 id="h-blogs"><span class="sec-n">01</span>Blogs</h2><a class="sec-more" href="{{ '/feed.xml' | relative_url }}">subscribe via rss</a></div>
+    {%- if latest %}
+    {% include nl/blog-feature.html post=latest %}
+    {%- endif %}
+    {%- if posts.size > 1 %}
+    <ol class="blog-list" aria-label="More blogs">
+      {%- for post in posts offset: 1 %}
+      {% include nl/blog-row.html post=post %}
+      {%- endfor %}
+    </ol>
+    {%- endif %}
+  </section>
+
+  <section class="sec wrap" id="papers" aria-labelledby="h-papers" data-pub-block>
+    <div class="sec-head"><h2 id="h-papers"><span class="sec-n">02</span>Publications</h2><a class="sec-more" href="{{ site.author.googlescholar }}">google scholar ↗</a></div>
+    {% include nl/publications.html default="selected" limit=10 %}
+  </section>
+
+  <section class="sec wrap" id="experience" aria-labelledby="h-exp">
+    <div class="sec-head"><h2 id="h-exp"><span class="sec-n">03</span>Experience</h2><span class="sec-more"><a href="{{ '/awards/' | relative_url }}">awards</a> · <a href="{{ '/contributions/' | relative_url }}">service &amp; talks</a> · <a href="{{ site.nightlab.cv | relative_url }}">full cv ↗</a></span></div>
+    <div class="term">
+      <div class="term-cmd"><span>$</span> cat experience.log</div>
+      <ol class="exp">
+        {%- for x in site.data.experience %}
+        <li><span class="when">{{ x.when }}</span><div><span class="org">{{ x.org }}</span> — <span class="erole">{{ x.role }}</span><p>{{ x.what }}</p></div></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="changelog" aria-labelledby="h-log">
+    <div class="sec-head"><h2 id="h-log"><span class="sec-n">04</span>Changelog</h2><a class="sec-more" href="{{ '/feed.xml' | relative_url }}">subscribe via rss</a></div>
+    <ol class="log">
+      {%- for n in site.data.news %}
+      <li><span class="node" aria-hidden="true"></span><time>{{ n.when }}</time><span class="tag {{ n.tag }}">{{ n.tag }}</span>{% if n.url %}<a class="msg" href="{{ n.url | relative_url }}">{{ n.what }}</a>{% else %}<span class="msg">{{ n.what }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ol>
+  </section>
+</main>
+{%- comment -%} data the latest post's card figure needs (figures.js is loaded by nl-base) {%- endcomment -%}
+{%- if latest.card.fig %}
+{%- for s in latest.scripts %}
+<script src="{{ s | relative_url }}"></script>
+{%- endfor %}
+{%- endif %}

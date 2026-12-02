@@ -1,0 +1,74 @@
+---
+layout: nl-base
+---
+{%- comment -%}
+  Blog post. Front matter: title, dek, kicker, tags, minutes (optional; else
+  estimated), math (load KaTeX), scripts (data files for figures),
+  hero (fig, attrs, caption), stats (list of v, l), cite (false to hide).
+  Write the body in Markdown; figures are <div data-fig="..."></div> blocks.
+  Every "## Heading" becomes a numbered section in the contents list.
+{%- endcomment -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
+{%- if page.minutes %}{% assign minutes = page.minutes %}{% endif -%}
+<div class="read-progress" aria-hidden="true"></div>
+<main id="main" class="post-main">
+<article class="post">
+  <header class="post-head">
+    {%- if page.kicker %}<p class="post-kicker">{{ page.kicker }}</p>{% endif %}
+    <h1 class="post-title">{{ page.title }}</h1>
+    {%- if page.dek %}<p class="post-dek">{{ page.dek }}</p>{% endif %}
+    <div class="post-meta">
+      <span class="post-author">{{ site.nightlab.author }}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time>
+      <span>{{ minutes }} min read</span>
+      {%- if page.tags.size > 0 %}<span class="post-tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</span>{% endif %}
+    </div>
+  </header>
+
+  {%- if page.hero.fig %}
+  <figure class="fig fig-hero">
+    <div data-fig="{{ page.hero.fig }}"{% for a in page.hero.attrs %} data-{{ a[0] }}="{{ a[1] }}"{% endfor %}></div>
+    {%- if page.hero.caption %}<figcaption>{{ page.hero.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}
+
+  {%- if page.stats %}
+  <div class="stat-row" role="list">
+    {%- for s in page.stats %}
+    <div class="stat" role="listitem"><div class="stat-v">{{ s.v | replace: "→", '<span class="arr">→</span>' }}</div><div class="stat-l">{{ s.l }}</div></div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
+  <nav class="toc" aria-label="Contents" hidden><p class="toc-title">Contents</p><ol></ol></nav>
+
+  <div class="post-body">
+{{ content }}
+  </div>
+
+  <footer class="post-foot">
+    {%- unless page.cite == false %}
+    {%- assign y = page.date | date: "%Y" -%}
+    {%- assign key = page.slug | replace: "-", "" | truncate: 24, "" -%}
+    {%- assign lb = "{" -%}{%- assign rb = "}" %}
+    <section class="cite" id="cite">
+      <h2>Cite this blog</h2>
+      <p>Nguyen, X.-P. ({{ y }}). {{ page.title }}. <i>{{ site.url | remove: "https://" }}</i>.</p>
+<pre class="code" data-copy><code>@misc{{ lb }}nguyen{{ y }}{{ key }},
+  title  = {{ lb }}{{ page.title }}{{ rb }},
+  author = {{ lb }}Nguyen, Xuan-Phi{{ rb }},
+  year   = {{ lb }}{{ y }}{{ rb }},
+  url    = {{ lb }}{{ page.url | absolute_url }}{{ rb }}
+{{ rb }}</code></pre>
+    </section>
+    {%- endunless %}
+    <nav class="post-nav" aria-label="More blogs">
+      {%- if page.previous %}
+      <a class="post-nav-prev" href="{{ page.previous.external_url | default: page.previous.url | relative_url }}"><span>Previous</span>{{ page.previous.title }}</a>
+      {%- else %}<span></span>{% endif %}
+      <a class="post-nav-all" href="{{ '/#blogs' | relative_url }}"><span>All blogs</span>Back to blogs</a>
+    </nav>
+  </footer>
+</article>
+</main>

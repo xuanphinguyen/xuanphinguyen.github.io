@@ -1,0 +1,22 @@
+{%- comment -%}
+  The newest post as a large panel. Uses the post's front matter:
+  dek (or card.dek, which may contain HTML), tags, minutes, interactive,
+  source + external_url for posts published elsewhere, and an optional
+  card figure: card.fig, card.attrs (data-* attributes), card.caption.
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- assign href = p.external_url | default: p.url | relative_url -%}
+<article class="feature{% unless p.card.fig %} no-fig{% endunless %}">
+  <div class="feature-text">
+    <p class="kicker"><span class="tag note">latest</span>{% if p.interactive %}interactive · {% endif %}{{ p.date | date: "%b %Y" | downcase }}{% if p.minutes %} · {{ p.minutes }} min read{% endif %}{% if p.source %} · {{ p.source | downcase }} ↗{% endif %}</p>
+    <h3><a href="{{ href }}">{{ p.title }}</a></h3>
+    <p class="dek">{{ p.card.dek | default: p.dek }}</p>
+    <div class="feature-foot">{% for t in p.tags %}<span class="tag">{{ t | downcase }}</span>{% endfor %}<a class="read" href="{{ href }}">read the blog →</a></div>
+  </div>
+  {%- if p.card.fig %}
+  <figure class="feature-fig">
+    <div data-fig="{{ p.card.fig }}"{% for a in p.card.attrs %} data-{{ a[0] }}="{{ a[1] }}"{% endfor %}></div>
+    {%- if p.card.caption %}<figcaption>{{ p.card.caption }}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}
+</article>

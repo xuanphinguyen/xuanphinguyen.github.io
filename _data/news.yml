@@ -1,0 +1,28 @@
+# Homepage "Changelog", newest first. tag: blog | paper | release | update
+- when: Nov 2026
+  tag: blog
+  what: "New blog: eliciting collective intelligence via RL, with interactive figures"
+  url: /blog/collective-intelligence-rl/
+- when: May 2026
+  tag: blog
+  what: "Blog: SFR-VibeTrain, the agent that trains agents"
+  url: https://www.salesforce.com/blog/vibetrain-agent-trains-agents/
+- when: "2026"
+  tag: paper
+  what: Least-Loaded Expert Parallelism accepted at ICML 2026
+  url: https://arxiv.org/abs/2601.17111
+- when: "2026"
+  tag: paper
+  what: Hard2Verify and J4R accepted at ACL 2026
+  url: https://arxiv.org/abs/2510.13744
+- when: Apr 2026
+  tag: blog
+  what: "Blog: building efficient RL training for the agentic era"
+  url: https://www.salesforce.com/blog/efficient-rl-training-agentic-era/
+- when: "2025"
+  tag: paper
+  what: "Two orals: financial LLM post-training (EMNLP) and MAS-ZERO (SEA@NeurIPS)"
+- when: Sep 2025
+  tag: release
+  what: SFR-DeepResearch technical report released
+  url: https://arxiv.org/abs/2509.06283

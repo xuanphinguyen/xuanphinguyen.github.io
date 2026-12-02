@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9">
+{% comment %} Light by default; dark only when the visitor picks it (remembered per browser). {% endcomment %}
+<script>var d=document.documentElement;try{d.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){d.dataset.theme='light'}</script>
+{% seo %}
+{% feed_meta %}
+<link rel="icon" type="image/png" href="{{ '/images/site-logo.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+{%- if page.math %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+{%- endif %}
+<link rel="stylesheet" href="{{ '/assets/css/figures.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/nightlab.css' | relative_url }}">
+</head>
+<body class="{{ page.body_class }}">
+<a class="skip" href="#main">Skip to content</a>
+{% include nl/topbar.html %}
+{{ content }}
+{% include nl/footer.html %}
+{% include nl/palette.html %}
+{%- for s in page.scripts %}
+<script src="{{ s | relative_url }}"></script>
+{%- endfor %}
+<script src="{{ '/assets/js/figures.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/nightlab.js' | relative_url }}" data-search="{{ '/search.json' | relative_url }}"></script>
+</body>
+</html>
