@@ -66,9 +66,9 @@ layout: nl-base
     </ol>
   </section>
 </main>
-{%- comment -%} data the latest post's card figure needs (figures.js is loaded by nl-base) {%- endcomment -%}
+{%- comment -%} data files the pinned post's card figure needs: card.scripts in its front matter {%- endcomment -%}
 {%- if latest.card.fig %}
-{%- for s in latest.scripts %}
+{%- for s in latest.card.scripts %}
 <script src="{{ s | relative_url }}"></script>
 {%- endfor %}
 {%- endif %}

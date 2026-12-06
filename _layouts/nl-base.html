@@ -19,6 +19,9 @@
 {%- endif %}
 <link rel="stylesheet" href="{{ '/assets/css/figures.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/nightlab.css' | relative_url }}">
+{%- for s in page.styles %}
+<link rel="stylesheet" href="{{ s | relative_url }}">
+{%- endfor %}
 </head>
 <body class="{{ page.body_class }}">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,10 +29,11 @@
 {{ content }}
 {% include nl/footer.html %}
 {% include nl/palette.html %}
+<script src="{{ '/assets/js/figures.js' | relative_url }}"></script>
+{%- comment %} post data and post-only figures (they may call Figures.register) {% endcomment %}
 {%- for s in page.scripts %}
 <script src="{{ s | relative_url }}"></script>
 {%- endfor %}
-<script src="{{ '/assets/js/figures.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/nightlab.js' | relative_url }}" data-search="{{ '/search.json' | relative_url }}"></script>
 </body>
 </html>

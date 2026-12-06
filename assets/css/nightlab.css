@@ -410,8 +410,9 @@ pre.code .copy:hover { color: var(--ink); border-color: var(--muted); opacity: 1
 .feature.no-fig { grid-template-columns: minmax(0, 1fr); }
 .post-tags span { color: var(--ink-2); border: 1px solid var(--rule); border-radius: 4px; padding: 0 7px; font-size: .74rem; }
 .post-body h3 { font: 600 1.15rem/1.3 var(--sans); letter-spacing: -.015em; margin: 26px 0 10px; }
-.post-body ul, .post-body ol:not(.moments) { padding-left: 1.2em; margin: 0 0 1.05em; }
-.post-body li { margin: 0 0 .4em; }
+/* plain Markdown lists only; classed lists (figures, moments) style themselves */
+.post-body > ul:not([class]), .post-body > ol:not([class]) { padding-left: 1.2em; margin: 0 0 1.05em; }
+.post-body > ul:not([class]) > li, .post-body > ol:not([class]) > li { margin: 0 0 .4em; }
 .post-body blockquote { margin: 0 0 1.2em; padding: 2px 0 2px 16px; border-left: 2px solid var(--rule); color: var(--ink-2); }
 .post-body img { max-width: 100%; height: auto; border-radius: 8px; }
 .post-body :not(pre) > code { font: 400 .86em var(--mono); background: var(--raised); border: 1px solid var(--rule-2); border-radius: 4px; padding: .05em .35em; }

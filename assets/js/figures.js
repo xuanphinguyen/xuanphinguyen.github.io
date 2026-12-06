@@ -515,5 +515,8 @@ function mountAll(root = document) {
   });
 }
 
-window.Figures = { mountAll, enhance, themeToggle, lineChart, showTip, hideTip, onResize, onVisible, el, h, esc, ...REG };
+/* a post can add its own figures: Figures.register("name", (host, opts) => {...}) */
+function register(name, fn) { REG[name] = fn; }
+
+window.Figures = { mountAll, enhance, themeToggle, register, lineChart, showTip, hideTip, onResize, onVisible, el, h, esc, ...REG };
 })();
