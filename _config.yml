@@ -134,7 +134,7 @@ nightlab:
   nav:
     - { title: blogs, url: "/#blogs" }
     - { title: publications, url: "/#papers" }
-    - { title: experience, url: "/#experience" }
+    # - { title: experience, url: "/#experience" }   # hidden with the section (show_experience in _pages/home.md)
     - { title: cv, url: /files/xuanphinguyen_cv.pdf }
   links:   # the [bracketed] links under the homepage bio
     - { title: scholar, url: "https://scholar.google.com/citations?user=HN8VxX4AAAAJ&hl=en" }
@@ -155,7 +155,7 @@ nightlab:
     - { title: Email, sub: nxphi47@gmail.com, url: "mailto:nxphi47@gmail.com", x: contact mail }
     - { kind: go, title: Blogs, sub: jump to section, url: "/#blogs", x: notes writing posts }
     - { kind: go, title: Publications, sub: all papers, url: /publications/, x: papers selected work }
-    - { kind: go, title: Experience, sub: jump to section, url: "/#experience", x: jobs work history }
+    # - { kind: go, title: Experience, sub: jump to section, url: "/#experience", x: jobs work history }
     - { kind: go, title: Awards, sub: page, url: /awards/, x: honors scholarships }
     - { kind: go, title: Service & talks, sub: page, url: /contributions/, x: reviewing talks contributions }
     - { kind: go, title: Changelog, sub: jump to section, url: "/#changelog", x: news updates }

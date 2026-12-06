@@ -2,7 +2,8 @@
 layout: nl-base
 ---
 {%- comment -%}
-  Homepage. Front matter (see _pages/home.md): heading, role, role_sep, org, org_url.
+  Homepage. Front matter (see _pages/home.md): heading, role, role_sep, org, org_url,
+  show_experience (false hides the Experience section).
   The page body is the bio. Blogs come from _posts (a post with `featured: true`
   is the big panel; otherwise the newest), publications from
   _publications, experience and changelog from _data/.
@@ -42,6 +43,7 @@ layout: nl-base
     {% include nl/publications.html default="selected" limit=10 %}
   </section>
 
+  {%- unless page.show_experience == false %}
   <section class="sec wrap" id="experience" aria-labelledby="h-exp">
     <div class="sec-head"><h2 id="h-exp"><span class="sec-n">03</span>Experience</h2><span class="sec-more"><a href="{{ '/awards/' | relative_url }}">awards</a> · <a href="{{ '/contributions/' | relative_url }}">service &amp; talks</a> · <a href="{{ site.nightlab.cv | relative_url }}">full cv ↗</a></span></div>
     <div class="term">
@@ -53,9 +55,10 @@ layout: nl-base
       </ol>
     </div>
   </section>
+  {%- endunless %}
 
   <section class="sec wrap" id="changelog" aria-labelledby="h-log">
-    <div class="sec-head"><h2 id="h-log"><span class="sec-n">04</span>Changelog</h2><a class="sec-more" href="{{ '/feed.xml' | relative_url }}">subscribe via rss</a></div>
+    <div class="sec-head"><h2 id="h-log"><span class="sec-n">{% if page.show_experience == false %}03{% else %}04{% endif %}</span>Changelog</h2><a class="sec-more" href="{{ '/feed.xml' | relative_url }}">subscribe via rss</a></div>
     <ol class="log">
       {%- for n in site.data.news %}
       <li><span class="node" aria-hidden="true"></span><time>{{ n.when }}</time><span class="tag {{ n.tag }}">{{ n.tag }}</span>{% if n.url %}<a class="msg" href="{{ n.url | relative_url }}">{{ n.what }}</a>{% else %}<span class="msg">{{ n.what }}</span>{% endif %}</li>
