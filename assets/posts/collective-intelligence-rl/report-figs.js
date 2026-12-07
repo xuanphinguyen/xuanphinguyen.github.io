@@ -1,5 +1,5 @@
 /* Figures for the collective-intelligence post, ported from the swarm-RL report.
-   Registers: lifecycle, evolution, talk, behaviors, explorer, training.
+   Registers: lifecycle, evolution, talk, behaviors, explorer, training, verbatim.
    Data: window.SWARM_REPORT (report-data.js). Colors come from theme tokens. */
 (() => {
 "use strict";
@@ -316,10 +316,74 @@ function training(host) {
   })));
 }
 
+/* ---------- two swarms, verbatim (turn-by-turn traces, loaded when scrolled to) ---------- */
+const VT_NOTE = {
+  swe: "Task: a feature request on pyctcdecode: add Hypothesis fuzz tests, improve test coverage, fix decode_beams_batch. Scored by hidden tests on the final workspace. agent-3 claims the decoder fix on the board at 10:47 and spawns alphabet-tester and hypothesis-fuzzer with long briefs. agent-1 and agent-3 collide on constants.py: a duplicated constant at 13:36, a lost edit at 21:43, and they settle who owns what by DM at 15:43. agent-1's CI run flags three failing alphabet tests at 40:15; they turn out to be stale versions. agent-1 and agent-2 independently report the same two broken fuzz tests to hypothesis-fuzzer at 52:04 and 52:46. Everyone confirms 33/33 tests green and goes idle at 1:11:18. Reward 1.",
+  math: "Task: \"One side of a large rectangle is 5, dividing this large rectangle into a square and a smaller rectangle, one part of which has an area of 4. There are ___ possible cases.\" The answer is 4: 5×1, 5×2, 5×4 and 5×29/5. reasoner-A submits 3 at 28:15 because it misses the non-integer case. The verifier, spawned by agent-1, overwrites it with 4 at 31:16, and agent-1 resubmits 4 at 45:40. Afterwards a grandchild asks every agent for the problem's original source; all reply they have no network and no recall.",
+};
+function verbatim(host, opt = {}) {
+  host.classList.add("fx", "rp-vt");
+  const FILE = { swe: opt.swe, math: opt.math };
+  const TABS = { swe: "SWE · 3 founders + 2 children · step 882", math: "Math · 3 founders + 4 descendants · step 972" };
+  const MSG = { assignment: "Spawn brief", dm: "Direct message", reply: "Reply", broadcast: "Broadcast" };
+  const TAG = { spawn: "spawns", dm: "sends a DM", broadcast: "broadcasts", board: "writes the board", submit: "submits an answer", "reads board": "reads the board", "reads peer": "reads a peer's transcript" };
+  host.innerHTML = `<div class="rp-tabs" role="tablist">${Object.entries(TABS).map(([k, t]) => `<button type="button" role="tab" data-ep="${k}" aria-selected="${k === "swe"}">${t}</button>`).join("")}</div>
+    <div class="rp-vt-ctrl"><div class="rp-stops" role="group" aria-label="What to show"><button type="button" data-v="all" aria-pressed="true">Everything</button><button type="button" data-v="talk" aria-pressed="false">Messages, board and answers only</button></div><div class="rp-filters rp-vt-agents" role="group" aria-label="Agents"></div></div>
+    <p class="rp-meta"></p>
+    <div class="rp-vt-list" tabindex="0" aria-label="Episode transcript"><p class="rp-small">The transcript loads when you scroll here.</p></div>
+    <p class="rp-vt-note"></p>`;
+  const list = host.querySelector(".rp-vt-list"), meta = host.querySelector(".rp-meta"), chips = host.querySelector(".rp-vt-agents"), note = host.querySelector(".rp-vt-note");
+  const cache = {}; let key = "swe", view = "all", off = new Set(), tr = null, hueOf = {};
+  const hue = n => hueOf[n] || "var(--fx-muted)";
+  const who = n => `<span class="rp-vt-who" style="--c:${hue(n)}"><i></i>${esc(n)}</span>`;
+  const isTalk = e => e.kind === "inbox" || (e.kind === "turn" && (e.tags || []).some(t => t === "board" || t === "submit"));
+  const row = e => {
+    const t = `<div class="rp-vt-t">${mmss(e.t)}</div>`;
+    if (e.kind === "inbox") return `<div class="rp-vt-e">${t}<div class="rp-vt-msg" style="--c:${hue(e.from)}"><div class="h">${esc(MSG[e.msg_kind] || e.msg_kind)} · ${esc(e.from)} → ${esc(e.agent)}</div><div class="b">${esc(e.text)}</div></div></div>`;
+    if (e.kind === "event") return `<div class="rp-vt-e">${t}<div class="rp-vt-evt">${who(e.agent)} · ${esc(e.text)}</div></div>`;
+    if (e.kind === "output") return `<div class="rp-vt-e">${t}<div class="rp-vt-body">${who(e.agent)}<pre class="rp-vt-out">${esc(e.out)}</pre></div></div>`;
+    const tags = (e.tags || []).map(k => `<span class="rp-vt-tag">${esc(TAG[k] || k)}</span>`).join("");
+    const brief = view === "talk";
+    const think = !brief && e.think ? `<details class="rp-vt-d"><summary>Reasoning · ${e.think_len.toLocaleString("en-US")} characters</summary><div class="rp-vt-think">${esc(e.think)}</div></details>` : "";
+    const say = e.say ? `<p class="rp-vt-say">${esc(e.say)}</p>` : "";
+    const code = e.code ? `<pre class="rp-vt-code">${esc(e.code)}</pre>` : "";
+    const out = !brief && e.out ? `<details class="rp-vt-d"><summary>Output</summary><pre class="rp-vt-out">${esc(e.out)}</pre></details>` : "";
+    return `<div class="rp-vt-e">${t}<div class="rp-vt-body"><div class="rp-vt-head">${who(e.agent)}<span class="rp-vt-kind">${e.idle ? "replies and goes idle" : "model call"}</span>${tags}</div>${think}${say}${code}${out}</div></div>`;
+  };
+  const render = () => {
+    const rows = tr.entries.filter(e => !off.has(e.agent) && (view === "all" || isTalk(e)));
+    const calls = rows.filter(e => e.kind === "turn").length, msgs = rows.filter(e => e.kind === "inbox").length;
+    const ans = boxed(tr.answer && tr.answer.text);
+    meta.innerHTML = `<b>${rows.length}</b> entries shown · ${calls} model calls · ${msgs} messages · ${tr.order.length} agents · ${Math.round(tr.seconds / 60)} min · reward <b>${tr.reward ?? 1}</b>` + (ans ? ` · final answer <b>${esc(ans)}</b> by ${esc(tr.answer.author || "")}` : "");
+    list.innerHTML = rows.length ? rows.map(row).join("") : `<p class="rp-small">No entries match. Turn an agent back on.</p>`;
+    list.scrollTop = 0;
+  };
+  const open = k => {
+    key = k; off = new Set();
+    note.textContent = VT_NOTE[k];
+    list.innerHTML = `<p class="rp-small">Loading the transcript…</p>`;
+    (cache[k] = cache[k] || fetch(FILE[k]).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })).then(d => {
+      if (key !== k) return;
+      tr = d;
+      const founders = tr.order.filter(n => tr.agents[n].founder).sort();
+      const lineage = n => { let a = n; while (tr.agents[a] && tr.agents[a].parent) a = tr.agents[a].parent; return a; };
+      hueOf = {}; tr.order.forEach(n => { const f = founders.indexOf(lineage(n)); hueOf[n] = f >= 0 ? HUES[f % 3] : "var(--fx-muted)"; });
+      chips.innerHTML = tr.order.map(n => `<button class="rp-chip" type="button" aria-pressed="true" data-a="${esc(n)}"><i class="dot" style="--c:${hue(n)}"></i>${esc(n)}</button>`).join("");
+      render();
+    }).catch(err => { delete cache[k]; list.innerHTML = `<p class="rp-small">Could not load the transcript (${esc(err.message)}). Reload the page to try again.</p>`; });
+  };
+  host.querySelector(".rp-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.dataset.ep === key && tr) return; host.querySelectorAll(".rp-tabs button").forEach(q => q.setAttribute("aria-selected", String(q === b))); open(b.dataset.ep); });
+  host.querySelector(".rp-stops").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; view = b.dataset.v; host.querySelectorAll(".rp-stops button").forEach(q => q.setAttribute("aria-pressed", String(q === b))); if (tr) render(); });
+  chips.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || !tr) return; const n = b.dataset.a, on = b.getAttribute("aria-pressed") === "true"; b.setAttribute("aria-pressed", String(!on)); if (on) off.add(n); else off.delete(n); render(); });
+  note.textContent = VT_NOTE.swe;
+  F.onVisible(host, () => open("swe"), 0.01);
+}
+
 F.register("lifecycle", lifecycle);
 F.register("evolution", evolution);
 F.register("talk", talk);
 F.register("behaviors", behaviors);
 F.register("explorer", explorer);
 F.register("training", training);
+F.register("verbatim", verbatim);
 })();

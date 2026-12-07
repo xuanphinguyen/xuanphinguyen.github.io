@@ -194,11 +194,18 @@ Also seen: a swarm that removed the scorer’s `math_verify` package, and once e
 
 ## Two swarms, up close
 
-Two rewarded r2 episodes from late in training. Each lane is an agent; ticks are its model calls, taller for longer calls. Hover anything to preview it, and click a message, spawn, board write or numbered moment to read it in full.
+Two rewarded r2 episodes from late in training. Each lane is an agent; ticks are its model calls, taller for longer calls. Hover anything to preview it, and click a message, spawn, board write or numbered moment to read it in full. Below the timeline, both episodes are printed turn by turn from their raw traces.
 
 <figure class="fig fig-full fig-interactive" id="fig-explorer">
   <div data-fig="explorer"></div>
   <figcaption><b class="fig-n">Figure 6.</b> Arcs are messages from sender to reader (faint arcs are replies); thick arcs are spawns. Squares on the board lane are board writes, and diamonds on the answer lane are submitted answers.</figcaption>
+</figure>
+
+<figure class="fig fig-full fig-interactive" id="fig-verbatim">
+  <p class="fig-title">Two swarms, verbatim</p>
+  <p class="fig-sub">The same two episodes in order, read from their raw traces: each agent’s reasoning, the Python it ran in its kernel, what came back, and every message it received. Times are minutes from the first model call. Reasoning and outputs are folded, and long blocks are clipped.</p>
+  <div data-fig="verbatim" data-swe="{{ '/assets/posts/collective-intelligence-rl/transcript-swe.json' | relative_url }}" data-math="{{ '/assets/posts/collective-intelligence-rl/transcript-math.json' | relative_url }}"></div>
+  <figcaption><b class="fig-n">Figure 7.</b> Spawn briefs appear as messages to the new agent, delivered when it starts. Replies are an agent’s final words to whoever messaged it.</figcaption>
 </figure>
 
 ## Results
@@ -211,14 +218,14 @@ Math kept improving in both runs. SWE-bench sat flat for 600 steps, then moved i
     <div><p class="fig-sub">AIME 2026, avg@4 (30 problems × 4)</p><div data-fig="evals" data-metric="aime"></div></div>
     <div><p class="fig-sub">SWE-bench Verified, fixed 100-task subset</p><div data-fig="evals" data-metric="swe" data-legend="false"></div></div>
   </div>
-  <figcaption><b class="fig-n">Figure 7.</b> Step 0 is the SFT. AIME rose 0.39 → 0.62 by step 50 (mostly learning to box the episode answer: unboxed answers fell from 39 to 6 of 120), 0.72 by step 150, sat near 0.82 for steps 600–950, then climbed again, reaching 0.93 or more at 11 checkpoints since step 1200 (best 0.967, r3 at v1900; r2 0.956 at v2253). The runs tie on AIME (v1000–v2100: r2 0.886, r3 0.906), but r3 takes about 37% fewer turns. On SWE-bench, consecutive checkpoints disagree on 17–21 of the 100 tasks, so one evaluation moves ±0.05 on its own. r2 stays flat (v300–v2200 mean 0.562 over 38 evals). r3 pulled ahead from v600: over 27 matched checkpoints (v600–v2050) it averages 0.603 against r2’s 0.560 and leads at 24 of 27 (neighbouring checkpoints are correlated, so read this as a consistent lead rather than 27 independent tests). Evals hit by a sandbox outage on 4 Nov (r2 v1750, r3 SWE-bench v1300) are left out.</figcaption>
+  <figcaption><b class="fig-n">Figure 8.</b> Step 0 is the SFT. AIME rose 0.39 → 0.62 by step 50 (mostly learning to box the episode answer: unboxed answers fell from 39 to 6 of 120), 0.72 by step 150, sat near 0.82 for steps 600–950, then climbed again, reaching 0.93 or more at 11 checkpoints since step 1200 (best 0.967, r3 at v1900; r2 0.956 at v2253). The runs tie on AIME (v1000–v2100: r2 0.886, r3 0.906), but r3 takes about 37% fewer turns. On SWE-bench, consecutive checkpoints disagree on 17–21 of the 100 tasks, so one evaluation moves ±0.05 on its own. r2 stays flat (v300–v2200 mean 0.562 over 38 evals). r3 pulled ahead from v600: over 27 matched checkpoints (v600–v2050) it averages 0.603 against r2’s 0.560 and leads at 24 of 27 (neighbouring checkpoints are correlated, so read this as a consistent lead rather than 27 independent tests). Evals hit by a sandbox outage on 4 Nov (r2 v1750, r3 SWE-bench v1300) are left out.</figcaption>
 </figure>
 
 <figure class="fig fig-full" id="fig-training">
   <p class="fig-title">Training rollouts: reward, length and turns</p>
   <p class="fig-sub">Means over all finished rollouts, 10-step bins, through r2 step ~1930 and r3 step ~1490. Reward is the task score before the length penalty.</p>
   <div data-fig="training"></div>
-  <figcaption><b class="fig-n">Figure 8.</b> Hover any panel to read both runs at that step.</figcaption>
+  <figcaption><b class="fig-n">Figure 9.</b> Hover any panel to read both runs at that step.</figcaption>
 </figure>
 
 <div class="rp-callouts">
