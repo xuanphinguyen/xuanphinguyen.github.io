@@ -246,13 +246,13 @@ p { margin: 0; }
    ===================================================================== */
 .read-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 120; background: var(--accent); transform: scaleX(0); transform-origin: left center; }
 .post-main { padding-block: clamp(32px, 6vw, 64px) 0; }
+/* one content width for everything in a post: text, tables, boxes and figures */
 .post {
-  --col: 680px; --side: 228px; --toc: 196px; --gap: clamp(28px, 3.2vw, 52px);
-  max-width: calc(var(--toc) + var(--col) + var(--side) + 2 * var(--gap));
+  --col: 820px; --toc: 196px; --gap: clamp(28px, 3.2vw, 52px);
+  max-width: calc(var(--toc) + var(--col) + var(--gap) + 2 * var(--gutter));
   margin: 0 auto; padding-inline: var(--gutter);
 }
 .post > * { max-width: var(--col); margin-inline: auto; }
-.post > .fig-hero, .post > .stat-row, .post > .post-head { max-width: calc(var(--col) + var(--side) + var(--gap)); }
 
 /* head */
 .post-head { padding-bottom: 26px; }
@@ -343,13 +343,13 @@ pre.code .copy:hover { color: var(--ink); border-color: var(--muted); opacity: 1
 .callout p { font-size: .95rem; color: var(--ink-2); }
 
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 1.4em; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
-.table-wrap table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .86rem; }
-.table-wrap th, .table-wrap td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule-2); white-space: nowrap; }
+.table-wrap table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule-2); }
 .table-wrap tr:last-child td { border-bottom: 0; }
 .table-wrap th { font: 500 .74rem var(--mono); color: var(--muted); letter-spacing: .02em; background: var(--raised); }
 .table-wrap td { color: var(--ink-2); }
 .table-wrap td:first-child { color: var(--ink); }
-.table-wrap .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.table-wrap .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .delta { font: 500 .72rem var(--mono); color: var(--accent); background: var(--accent-wash); border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
 
 /* foot */
@@ -362,23 +362,20 @@ pre.code .copy:hover { color: var(--ink); border-color: var(--muted); opacity: 1
 .post-nav span { font: 400 .72rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .post-nav-all { text-align: right; }
 
-/* wide: sticky left contents, right margin for notes and wide figures */
+/* wide: sticky contents on the left, one content column on the right */
 @media (min-width: 1100px) {
   .post {
     display: grid;
-    grid-template-columns: var(--toc) minmax(0, var(--col)) var(--side);
+    grid-template-columns: var(--toc) minmax(0, var(--col));
     column-gap: var(--gap);
   }
   .post > * { grid-column: 2; max-width: none; margin-inline: 0; }
-  .post > .post-head { grid-column: 2 / 4; grid-row: 1; }
-  .post > .fig-hero { grid-column: 2 / 4; grid-row: 2; }
-  .post > .stat-row { grid-column: 2 / 4; grid-row: 3; }
+  .post > .post-head { grid-row: 1; }
+  .post > .fig-hero { grid-row: 2; }
+  .post > .stat-row { grid-row: 3; }
   .post > .toc { grid-column: 1; grid-row: 4 / 6; align-self: start; position: sticky; top: 84px; background: none; border: 0; padding: 4px 0 0; margin: 0; }
   .post > .post-body { grid-row: 4; }
   .post > .post-foot { grid-row: 5; }
-  .post-body .fig-wide, .post-body .fig-full { margin-right: calc(-1 * (var(--side) + var(--gap))); clear: right; }
-  .post-body .sidenote { float: right; clear: right; width: var(--side); margin: 4px calc(-1 * (var(--side) + var(--gap))) 1em 0; background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 8px 0 0; font-size: .8rem; color: var(--muted); }
-  .post-body .tldr { margin-right: calc(-1 * (var(--side) + var(--gap))); }
 }
 @media (max-width: 760px) {
   .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
