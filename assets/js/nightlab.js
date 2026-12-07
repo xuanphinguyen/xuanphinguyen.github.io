@@ -113,9 +113,14 @@ function move(d) {
 }
 function go(n) {
   const it = shown[n]; if (!it) return;
-  const url = it.i.url; close();
-  if (/^https?:|^mailto:/.test(url) && !url.startsWith(location.origin)) window.open(url, "_blank", "noopener");
-  else location.href = url;
+  close();
+  /* index urls resolve against search.json itself, so the index works from any folder */
+  const url = new URL(it.i.url, new URL(src, location.href)).href;
+  if (/^(https?|mailto):/.test(url) && new URL(url).origin !== location.origin) {
+    /* a real link click rather than window.open, which sandboxed frames refuse */
+    const a = Object.assign(document.createElement("a"), { href: url, target: "_blank", rel: "noopener" });
+    document.body.appendChild(a); a.click(); a.remove();
+  } else location.href = url;
 }
 function open() {
   if (!root.hidden) return;
