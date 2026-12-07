@@ -1,5 +1,5 @@
 /* Figures for the collective-intelligence post, ported from the swarm-RL report.
-   Registers: lifecycle, evolution, talk, behaviors, explorer, training, verbatim.
+   Registers: lifecycle, evolution, talk, behaviors, explorer (with the full traces), training.
    Data: window.SWARM_REPORT (report-data.js). Colors come from theme tokens. */
 (() => {
 "use strict";
@@ -186,7 +186,7 @@ function laneOrder(ep) {
 const boxed = s => { const m = /\\boxed\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/.exec(s || ""); return m ? m[1] : null; };
 const KIND = { spawn: "Spawn brief", dm: "Direct message", broadcast: "Broadcast", reply: "Reply", board: "Board write", submit: "Answer submitted", turn: "Model call", idle: "Goes idle" };
 
-function explorer(host) {
+function explorer(host, opt = {}) {
   host.classList.add("fx", "rp-ro");
   const eps = D.episodes; let key = "swe";
   const hidden = new Set();
@@ -196,7 +196,8 @@ function explorer(host) {
     <p class="rp-meta"></p>
     <div class="rp-filters">${FILTERS.map(([k, l]) => `<button type="button" class="rp-chip" data-k="${k}" aria-pressed="true"><i class="k-${k}"></i>${l}</button>`).join("")}</div>
     <div class="rp-chart fx-scroll"></div>
-    <div class="rp-side"><ol class="rp-moments"></ol><div class="rp-detail"></div></div>`;
+    <div class="rp-side"><ol class="rp-moments"></ol><div class="rp-detail"></div></div>
+    ${opt.swe ? `<details class="rp-trace"><summary>Click to view full trace <span class="rp-trace-ep"></span></summary><div class="rp-trace-body"></div></details>` : ""}`;
   const chart = host.querySelector(".rp-chart"), detail = host.querySelector(".rp-detail"), moments = host.querySelector(".rp-moments"), meta = host.querySelector(".rp-meta");
   const showDetail = e => {
     if (!e) { const ep = eps[key]; detail.innerHTML = `<div class="dh">Task</div><div class="dm">${esc(ep.task_name || ep.source)} · reward ${ep.reward}</div><pre class="dt">${esc(ep.prompt)}</pre>`; return; }
@@ -291,7 +292,13 @@ function explorer(host) {
     meta.innerHTML = `${ep.task_name ? `<b>${esc(ep.task_name)}</b> · ` : ""}${esc(SRC_LABEL[ep.source] || ep.source)} · arrived at step ${ep.step} · reward <b>${ep.reward}</b> · ${Math.round(ep.seconds / 60)} min · ${ep.agents.length} agents · ${s.dms} DMs, ${s.replies} replies · board revision ${s.board_revision}` + (s.answer_submissions ? ` · ${s.answer_submissions} answer submissions` : "") + (s.retirements ? ` · ${s.retirements} retired` : "");
     showDetail(null);
   };
-  host.querySelector(".rp-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; key = b.dataset.ep; host.querySelectorAll(".rp-tabs button").forEach(q => q.setAttribute("aria-selected", String(q === b))); draw(); });
+  // full trace of the selected episode, loaded the first time it is opened
+  const traceBox = host.querySelector(".rp-trace");
+  const trace = traceBox ? traceViewer(traceBox.querySelector(".rp-trace-body"), { swe: opt.swe, math: opt.math }) : null;
+  const syncTrace = () => { if (!trace) return; traceBox.querySelector(".rp-trace-ep").textContent = "· " + TABS[key]; if (traceBox.open) trace.show(key); };
+  if (traceBox) traceBox.addEventListener("toggle", syncTrace);
+  syncTrace();
+  host.querySelector(".rp-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; key = b.dataset.ep; host.querySelectorAll(".rp-tabs button").forEach(q => q.setAttribute("aria-selected", String(q === b))); draw(); syncTrace(); });
   host.querySelector(".rp-filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k, on = b.getAttribute("aria-pressed") === "true"; b.setAttribute("aria-pressed", String(!on)); if (on) hidden.add(k); else hidden.delete(k); const svg = chart.querySelector("svg"); if (svg) svg.classList.toggle("hide-" + k, on); });
   onResize(chart, draw);
 }
@@ -316,24 +323,22 @@ function training(host) {
   })));
 }
 
-/* ---------- two swarms, verbatim (turn-by-turn traces, loaded when scrolled to) ---------- */
+/* ---------- full trace: one episode turn by turn from its raw trace (opened inside the explorer) ---------- */
 const VT_NOTE = {
   swe: "Task: a feature request on pyctcdecode: add Hypothesis fuzz tests, improve test coverage, fix decode_beams_batch. Scored by hidden tests on the final workspace. agent-3 claims the decoder fix on the board at 10:47 and spawns alphabet-tester and hypothesis-fuzzer with long briefs. agent-1 and agent-3 collide on constants.py: a duplicated constant at 13:36, a lost edit at 21:43, and they settle who owns what by DM at 15:43. agent-1's CI run flags three failing alphabet tests at 40:15; they turn out to be stale versions. agent-1 and agent-2 independently report the same two broken fuzz tests to hypothesis-fuzzer at 52:04 and 52:46. Everyone confirms 33/33 tests green and goes idle at 1:11:18. Reward 1.",
   math: "Task: \"One side of a large rectangle is 5, dividing this large rectangle into a square and a smaller rectangle, one part of which has an area of 4. There are ___ possible cases.\" The answer is 4: 5×1, 5×2, 5×4 and 5×29/5. reasoner-A submits 3 at 28:15 because it misses the non-integer case. The verifier, spawned by agent-1, overwrites it with 4 at 31:16, and agent-1 resubmits 4 at 45:40. Afterwards a grandchild asks every agent for the problem's original source; all reply they have no network and no recall.",
 };
-function verbatim(host, opt = {}) {
-  host.classList.add("fx", "rp-vt");
-  const FILE = { swe: opt.swe, math: opt.math };
-  const TABS = { swe: "SWE · 3 founders + 2 children · step 882", math: "Math · 3 founders + 4 descendants · step 972" };
+function traceViewer(root, FILE) {
   const MSG = { assignment: "Spawn brief", dm: "Direct message", reply: "Reply", broadcast: "Broadcast" };
   const TAG = { spawn: "spawns", dm: "sends a DM", broadcast: "broadcasts", board: "writes the board", submit: "submits an answer", "reads board": "reads the board", "reads peer": "reads a peer's transcript" };
-  host.innerHTML = `<div class="rp-tabs" role="tablist">${Object.entries(TABS).map(([k, t]) => `<button type="button" role="tab" data-ep="${k}" aria-selected="${k === "swe"}">${t}</button>`).join("")}</div>
+  root.innerHTML = `<p class="rp-trace-sub">Read from the raw trace: each agent’s reasoning, the Python it ran in its kernel, what came back, and every message it received. Times are minutes from the first model call. Reasoning and outputs are folded, and long blocks are clipped.</p>
     <div class="rp-vt-ctrl"><div class="rp-stops" role="group" aria-label="What to show"><button type="button" data-v="all" aria-pressed="true">Everything</button><button type="button" data-v="talk" aria-pressed="false">Messages, board and answers only</button></div><div class="rp-filters rp-vt-agents" role="group" aria-label="Agents"></div></div>
     <p class="rp-meta"></p>
-    <div class="rp-vt-list" tabindex="0" aria-label="Episode transcript"><p class="rp-small">The transcript loads when you scroll here.</p></div>
-    <p class="rp-vt-note"></p>`;
-  const list = host.querySelector(".rp-vt-list"), meta = host.querySelector(".rp-meta"), chips = host.querySelector(".rp-vt-agents"), note = host.querySelector(".rp-vt-note");
-  const cache = {}; let key = "swe", view = "all", off = new Set(), tr = null, hueOf = {};
+    <div class="rp-vt-list" tabindex="0" aria-label="Episode transcript"></div>
+    <p class="rp-vt-note"></p>
+    <p class="rp-small">Spawn briefs appear as messages to the new agent, delivered when it starts. Replies are an agent’s final words to whoever messaged it.</p>`;
+  const list = root.querySelector(".rp-vt-list"), meta = root.querySelector(".rp-meta"), chips = root.querySelector(".rp-vt-agents"), note = root.querySelector(".rp-vt-note");
+  const cache = {}; let key = null, view = "all", off = new Set(), tr = null, hueOf = {};
   const hue = n => hueOf[n] || "var(--fx-muted)";
   const who = n => `<span class="rp-vt-who" style="--c:${hue(n)}"><i></i>${esc(n)}</span>`;
   const isTalk = e => e.kind === "inbox" || (e.kind === "turn" && (e.tags || []).some(t => t === "board" || t === "submit"));
@@ -358,10 +363,10 @@ function verbatim(host, opt = {}) {
     list.innerHTML = rows.length ? rows.map(row).join("") : `<p class="rp-small">No entries match. Turn an agent back on.</p>`;
     list.scrollTop = 0;
   };
-  const open = k => {
-    key = k; off = new Set();
-    note.textContent = VT_NOTE[k];
-    list.innerHTML = `<p class="rp-small">Loading the transcript…</p>`;
+  const load = k => {
+    key = k; off = new Set(); tr = null;
+    note.textContent = VT_NOTE[k]; meta.textContent = ""; chips.innerHTML = "";
+    list.innerHTML = `<p class="rp-small">Loading the trace…</p>`;
     (cache[k] = cache[k] || fetch(FILE[k]).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })).then(d => {
       if (key !== k) return;
       tr = d;
@@ -370,13 +375,11 @@ function verbatim(host, opt = {}) {
       hueOf = {}; tr.order.forEach(n => { const f = founders.indexOf(lineage(n)); hueOf[n] = f >= 0 ? HUES[f % 3] : "var(--fx-muted)"; });
       chips.innerHTML = tr.order.map(n => `<button class="rp-chip" type="button" aria-pressed="true" data-a="${esc(n)}"><i class="dot" style="--c:${hue(n)}"></i>${esc(n)}</button>`).join("");
       render();
-    }).catch(err => { delete cache[k]; list.innerHTML = `<p class="rp-small">Could not load the transcript (${esc(err.message)}). Reload the page to try again.</p>`; });
+    }).catch(err => { delete cache[k]; list.innerHTML = `<p class="rp-small">Could not load the trace (${esc(err.message)}). Close and reopen to try again.</p>`; });
   };
-  host.querySelector(".rp-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.dataset.ep === key && tr) return; host.querySelectorAll(".rp-tabs button").forEach(q => q.setAttribute("aria-selected", String(q === b))); open(b.dataset.ep); });
-  host.querySelector(".rp-stops").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; view = b.dataset.v; host.querySelectorAll(".rp-stops button").forEach(q => q.setAttribute("aria-pressed", String(q === b))); if (tr) render(); });
+  root.querySelector(".rp-stops").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; view = b.dataset.v; root.querySelectorAll(".rp-stops button").forEach(q => q.setAttribute("aria-pressed", String(q === b))); if (tr) render(); });
   chips.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || !tr) return; const n = b.dataset.a, on = b.getAttribute("aria-pressed") === "true"; b.setAttribute("aria-pressed", String(!on)); if (on) off.add(n); else off.delete(n); render(); });
-  note.textContent = VT_NOTE.swe;
-  F.onVisible(host, () => open("swe"), 0.01);
+  return { show: k => { if (k !== key) load(k); } };
 }
 
 F.register("lifecycle", lifecycle);
@@ -385,5 +388,4 @@ F.register("talk", talk);
 F.register("behaviors", behaviors);
 F.register("explorer", explorer);
 F.register("training", training);
-F.register("verbatim", verbatim);
 })();
