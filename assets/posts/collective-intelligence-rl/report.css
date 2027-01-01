@@ -9,9 +9,13 @@
 .rp-principles li::before { content: counter(rule, decimal-leading-zero); font: 500 .74rem var(--mono); color: var(--accent); padding-top: 3px; grid-row: 1 / span 2; }
 .rp-principles b { color: var(--ink); font-weight: 600; }
 
+.rp-budget { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 0 0 1.1em; }
+.rp-budget b { color: var(--ink); font-weight: 600; }
 .rp-levers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 1.4em; }
 .rp-levers div { border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; background: var(--surface); min-width: 0; }
 .rp-levers b { display: block; font: 500 1.08rem/1.2 var(--mono); color: var(--ink); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.rp-levers .hot { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.rp-levers .hot b { color: var(--accent); font-size: 1.3rem; }
 .rp-levers span { display: block; font-size: .84rem; line-height: 1.4; color: var(--ink-2); margin-top: 4px; }
 @media (max-width: 760px) { .rp-levers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 

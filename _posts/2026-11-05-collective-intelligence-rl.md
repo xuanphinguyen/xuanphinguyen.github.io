@@ -35,6 +35,7 @@ card:
   <p class="tldr-title">In short</p>
   <ul>
     <li>We train a whole swarm of agents as <em>one</em> rollout with <em>one</em> reward, using plain GRPO.</li>
+    <li>Every agent has a hard budget: 100 model calls on a math task, 200 on a coding task. Going further takes more agents.</li>
     <li>With no roles or workflows, swarms learn to spawn helpers, split work on a shared board and verify each other.</li>
     <li>A length penalty that charges long contexts superlinearly makes swarms shorter, and better at fixing real repositories.</li>
   </ul>
@@ -92,13 +93,17 @@ $$
 
 Eight rollouts per task, 128 rollouts per step, asynchronous with 1,280–1,920 episodes in flight on 5 inference nodes and 1 trainer node. A format violation by any agent ends the episode at reward 0: the swarm is judged as a whole.
 
-Nothing forces agents to cooperate. Instead, linear execution is capped so a single agent cannot just think longer, and extra capacity has to come from peers:
+### A hard budget for every agent
+
+The reward never asks agents to cooperate. The budget is what pushes them to:
+
+<p class="rp-budget"><b>Each agent gets at most 100 model calls on a math task and 200 on a SWE task.</b> Once it has used them it stops for good, while its peers keep working. Past that point it cannot just think longer: more work has to come from other agents, by splitting the task, spawning helpers and sharing results.</p>
 
 <div class="rp-levers">
-  <div><b>65,536</b><span>tokens per model call; a truncated turn scores 0</span></div>
+  <div class="hot"><b>200 / 100</b><span>model calls per agent (SWE / math)</span></div>
+  <div class="hot"><b>65,536</b><span>tokens per model call; a truncated turn scores 0</span></div>
+  <div class="hot"><b>4 h / 2 h</b><span>wall clock per episode (SWE / math)</span></div>
   <div><b>196,608</b><span>tokens of context before compaction summarizes it</span></div>
-  <div><b>200 / 100</b><span>model calls per agent (SWE / math)</span></div>
-  <div><b>4 h / 2 h</b><span>wall clock per episode (SWE / math)</span></div>
   <div><b>6 live · 12 total</b><span>agents with three founders (solo: 4 · 8)</span></div>
   <div><b>1 prompt line</b><span>“…spawn when the work splits into independent parts … divide the work on the shared board instead of repeating it.”</span></div>
 </div>
