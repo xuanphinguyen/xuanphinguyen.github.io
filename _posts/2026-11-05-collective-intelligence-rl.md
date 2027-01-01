@@ -160,22 +160,6 @@ Failure modes inside scored episodes:
   <li><b>One bad turn fails everyone.</b> A format violation by any agent ends the cohort at reward 0: 8% of 3-founder episodes early in r2, falling as RL went on.</li>
 </ul>
 
-Some episodes never got a score. Swarm-caused crashes are dropped rather than penalized today:
-
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Episodes dropped, not scored</th><th class="num">r2</th><th class="num">r3</th></tr></thead>
-    <tbody>
-      <tr><td>Sandbox platform and RPC errors (mostly the 4 Nov outage)</td><td class="num">4,496</td><td class="num">39,947</td></tr>
-      <tr><td>RLM host process died (ACP connection closed)</td><td class="num">195</td><td class="num">147</td></tr>
-      <tr><td>Harness state under <code>/tmp/vf-rlm-state</code> gone; agents ran <code>rm -rf</code> on <code>/tmp</code></td><td class="num">52</td><td class="num">45</td></tr>
-      <tr><td>Session ledger write failed; 3 founders filled a shared 10 GB disk</td><td class="num">61</td><td class="num">30</td></tr>
-      <tr><td>Kernel start timeouts, harness install, agent timeout, other</td><td class="num">155</td><td class="num">121</td></tr>
-      <tr><td><b>Dropped / all training episodes</b> (before the outage: 0.24% / 0.19%)</td><td class="num"><b>1.4%</b></td><td class="num"><b>13.1%</b></td></tr>
-    </tbody>
-  </table>
-</div>
-
 ## Two multi-agent rollouts up close
 
 Two rewarded r2 episodes from late in training. Each lane is an agent; ticks are its model calls, taller for longer calls. Hover anything to preview it, and click a message, spawn, board write or numbered moment to read it in full. Under each timeline, open the full trace to read the episode turn by turn from its raw trace.
@@ -195,7 +179,7 @@ Math kept improving in both runs. SWE-bench sat flat for 600 steps, then moved i
     <div><p class="fig-sub">AIME 2026, avg@4 (30 problems × 4)</p><div data-fig="evals" data-metric="aime"></div></div>
     <div><p class="fig-sub">SWE-bench Verified, fixed 100-task subset</p><div data-fig="evals" data-metric="swe" data-legend="false"></div></div>
   </div>
-  <figcaption><b class="fig-n">Figure 7.</b> Step 0 is the SFT model, before RL. AIME rose 0.39 → 0.62 by step 50 (mostly learning to box the episode answer: unboxed answers fell from 39 to 6 of 120), 0.72 by step 150, sat near 0.82 for steps 600–950, then climbed again, reaching 0.93 or more at 11 checkpoints since step 1200 (best 0.967, r3 at v1900; r2 0.956 at v2253). The runs tie on AIME (v1000–v2100: r2 0.886, r3 0.906), but r3 takes about 37% fewer turns. On SWE-bench, consecutive checkpoints disagree on 17–21 of the 100 tasks, so one evaluation moves ±0.05 on its own. r2 stays flat (v300–v2200 mean 0.562 over 38 evals). r3 pulled ahead from v600: over 27 matched checkpoints (v600–v2050) it averages 0.603 against r2’s 0.560 and leads at 24 of 27 (neighbouring checkpoints are correlated, so read this as a consistent lead rather than 27 independent tests). Evals hit by a sandbox outage on 4 Nov (r2 v1750, r3 SWE-bench v1300) are left out.</figcaption>
+  <figcaption><b class="fig-n">Figure 7.</b> Step 0 is the SFT model, before RL. AIME rose 0.39 → 0.62 by step 50 (mostly learning to box the episode answer: unboxed answers fell from 39 to 6 of 120), 0.72 by step 150, sat near 0.82 for steps 600–950, then climbed again, reaching 0.93 or more at 11 checkpoints since step 1200 (best 0.967, r3 at v1900; r2 0.956 at v2253). The runs tie on AIME (v1000–v2100: r2 0.886, r3 0.906), but r3 takes about 37% fewer turns. On SWE-bench, consecutive checkpoints disagree on 17–21 of the 100 tasks, so one evaluation moves ±0.05 on its own. r2 stays flat (v300–v2200 mean 0.562 over 38 evals). r3 pulled ahead from v600: over 27 matched checkpoints (v600–v2050) it averages 0.603 against r2’s 0.560 and leads at 24 of 27 (neighbouring checkpoints are correlated, so read this as a consistent lead rather than 27 independent tests). There is no score for r2 at v1750 or for r3 on SWE-bench at v1300 and v1800.</figcaption>
 </figure>
 
 <figure class="fig fig-full" id="fig-training">
