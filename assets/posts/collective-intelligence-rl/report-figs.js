@@ -172,7 +172,7 @@ function behaviors(host) {
   host.innerHTML = CARDS.map(c => `<article class="rp-card"><div class="rp-kicker">${esc(c.k)}</div><h4>${esc(c.h)}</h4><p>${esc(c.p)}</p><figure class="rp-quote"><blockquote>${esc(c.q)}</blockquote><figcaption>${esc(c.w)}</figcaption></figure></article>`).join("");
 }
 
-/* ---------- two swarms, up close (static, hover and click to read) ---------- */
+/* ---------- two multi-agent rollouts up close (static, hover and click to read) ---------- */
 const HUES = ["var(--fx-a1)", "var(--fx-a2)", "var(--fx-a3)"];
 function laneOrder(ep) {
   const by = Object.fromEntries(ep.agents.map(a => [a.name, Object.assign({}, a)]));

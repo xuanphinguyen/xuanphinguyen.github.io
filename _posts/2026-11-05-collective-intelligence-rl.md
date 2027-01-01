@@ -17,11 +17,11 @@ styles:
 hero:
   fig: swarm
   attrs: { compact: "true", height: "104" }
-  caption: "A real swarm: five agents fixing one repository over 71 minutes. Ticks are model calls; arcs are messages and spawns. [Explore it below.](#two-swarms-up-close)"
+  caption: "A real swarm: five agents fixing one repository over 71 minutes. Ticks are model calls; arcs are messages and spawns. [Explore it below.](#two-multi-agent-rollouts-up-close)"
 stats:
   - { v: "0.39 → 0.97", l: "AIME 2026, avg@4: step 0 vs the peak checkpoint (r3, step 1900; r2 peak 0.96)" }
   - { v: "0.52 → 0.66", l: "SWE-bench Verified, 100 tasks: step 0 vs the peak checkpoint (r3, step 650; r2 peak 0.62)" }
-  - { v: "1% → 41%", l: "3-founder math episodes that spawn a helper: step 0 vs the peak near step 1100" }
+  - { v: "1% → 41%", l: "3-founder math episodes that spawn a helper: step 0 vs the peak near step 1100 (r2)" }
   - { v: "−50%", l: "output tokens per solo math episode with the power length penalty, at equal reward (r3 vs r2, steps 1001–1100)" }
 card:
   fig: swarm
@@ -72,27 +72,9 @@ Agents go idle instead of exiting, so the swarm can wake them later:
   <figcaption><b class="fig-n">Figure 2.</b> The episode ends when every agent is idle or gone and no message is pending. Births retired an idle agent in 1,111 r2 episodes; no agent ever revived one.</figcaption>
 </figure>
 
-Everything is a Python call from the agent’s kernel. Nothing is a special tool:
-
-```python
-await rlm.agent.spawn(brief, name="verifier")   # admit a peer
-await rlm.agent.dm("agent-3", text)             # wakes it if idle
-await rlm.agent.broadcast(text)                 # all live peers
-b = await rlm.board.read()                      # shared board
-await rlm.board.append(text)                    # never conflicts
-await rlm.board.edit(old, new,
-    expected_revision=b["revision"])            # fails if not first
-await rlm.population.status()                   # live, capacity, budgets
-await rlm.population.history("agent-2")         # a peer's transcript
-await rlm.population.submit(r"\boxed{4}",
-    expected_revision=cur["revision"])          # episode answer
-```
-
-Caps per source: solo 4 live / 8 total, three founders 6 / 12. Code: nano-rlm [#236](https://github.com/PrimeIntellect-ai/nano-rlm/pull/236) (supervisor, broker, shared board), verifiers [#2987](https://github.com/PrimeIntellect-ai/verifiers/pull/2987) (population passthrough).
-
 ## RL on a swarm
 
-Plain GRPO in prime-rl. The only new idea is what counts as one rollout: the entire swarm episode.
+We start from a custom finetune (SFT) of NVIDIA’s Nemotron 3.5 Lightning and train it with plain GRPO in prime-rl. The only new idea is what counts as one rollout: the entire swarm episode.
 
 <ol class="rp-principles">
   <li><span><b>One collective rollout.</b> The entire swarm episode is a single rollout with a single reward.</span></li>
@@ -109,8 +91,6 @@ A_i \;=\; r_i - \bar r, \qquad \bar r = \frac{1}{G}\sum_{j=1}^{G} r_j .
 $$
 
 Eight rollouts per task, 128 rollouts per step, asynchronous with 1,280–1,920 episodes in flight on 5 inference nodes and 1 trainer node. A format violation by any agent ends the episode at reward 0: the swarm is judged as a whole.
-
-Four task sources train together: **ScaleSWE** repository bug fixes (scored by hidden tests on the final workspace; GitHub blocked) and **hard math** from i3 (problems Qwen3-4B-thinking solves 12.5–50% of the time; scored on the submitted `\boxed{}` answer). Each comes as *solo* (one founder) and *3 founders*; SWE solo has double weight.
 
 Nothing forces agents to cooperate. Instead, linear execution is capped so a single agent cannot just think longer, and extra capacity has to come from peers:
 
@@ -190,9 +170,7 @@ Some episodes never got a score. Swarm-caused crashes are dropped rather than pe
   </table>
 </div>
 
-Also seen: a swarm that removed the scorer’s `math_verify` package, and once each an agent `pip install`-ing into the harness venv, a git-guard `RecursionError` on a deeply nested cell (fixed in nano-rlm [#243](https://github.com/PrimeIntellect-ai/nano-rlm/pull/243)), a `UnicodeDecodeError` reading the tool-call log (fixed in [#247](https://github.com/PrimeIntellect-ai/nano-rlm/pull/247)), and a corrupted kernel channel (`Invalid Signature`). r3 doubled the 3-founder SWE disk to 20 GB.
-
-## Two swarms, up close
+## Two multi-agent rollouts up close
 
 Two rewarded r2 episodes from late in training. Each lane is an agent; ticks are its model calls, taller for longer calls. Hover anything to preview it, and click a message, spawn, board write or numbered moment to read it in full. Under each timeline, open the full trace to read the episode turn by turn from its raw trace.
 
@@ -211,7 +189,7 @@ Math kept improving in both runs. SWE-bench sat flat for 600 steps, then moved i
     <div><p class="fig-sub">AIME 2026, avg@4 (30 problems × 4)</p><div data-fig="evals" data-metric="aime"></div></div>
     <div><p class="fig-sub">SWE-bench Verified, fixed 100-task subset</p><div data-fig="evals" data-metric="swe" data-legend="false"></div></div>
   </div>
-  <figcaption><b class="fig-n">Figure 7.</b> Step 0 is the SFT. AIME rose 0.39 → 0.62 by step 50 (mostly learning to box the episode answer: unboxed answers fell from 39 to 6 of 120), 0.72 by step 150, sat near 0.82 for steps 600–950, then climbed again, reaching 0.93 or more at 11 checkpoints since step 1200 (best 0.967, r3 at v1900; r2 0.956 at v2253). The runs tie on AIME (v1000–v2100: r2 0.886, r3 0.906), but r3 takes about 37% fewer turns. On SWE-bench, consecutive checkpoints disagree on 17–21 of the 100 tasks, so one evaluation moves ±0.05 on its own. r2 stays flat (v300–v2200 mean 0.562 over 38 evals). r3 pulled ahead from v600: over 27 matched checkpoints (v600–v2050) it averages 0.603 against r2’s 0.560 and leads at 24 of 27 (neighbouring checkpoints are correlated, so read this as a consistent lead rather than 27 independent tests). Evals hit by a sandbox outage on 4 Nov (r2 v1750, r3 SWE-bench v1300) are left out.</figcaption>
+  <figcaption><b class="fig-n">Figure 7.</b> Step 0 is the SFT model, before RL. AIME rose 0.39 → 0.62 by step 50 (mostly learning to box the episode answer: unboxed answers fell from 39 to 6 of 120), 0.72 by step 150, sat near 0.82 for steps 600–950, then climbed again, reaching 0.93 or more at 11 checkpoints since step 1200 (best 0.967, r3 at v1900; r2 0.956 at v2253). The runs tie on AIME (v1000–v2100: r2 0.886, r3 0.906), but r3 takes about 37% fewer turns. On SWE-bench, consecutive checkpoints disagree on 17–21 of the 100 tasks, so one evaluation moves ±0.05 on its own. r2 stays flat (v300–v2200 mean 0.562 over 38 evals). r3 pulled ahead from v600: over 27 matched checkpoints (v600–v2050) it averages 0.603 against r2’s 0.560 and leads at 24 of 27 (neighbouring checkpoints are correlated, so read this as a consistent lead rather than 27 independent tests). Evals hit by a sandbox outage on 4 Nov (r2 v1750, r3 SWE-bench v1300) are left out.</figcaption>
 </figure>
 
 <figure class="fig fig-full" id="fig-training">
