@@ -35,7 +35,7 @@ card:
   <p class="tldr-title">In short</p>
   <ul>
     <li>We train a whole swarm of agents as <em>one</em> rollout with <em>one</em> reward, using plain GRPO.</li>
-    <li>Every agent has a hard budget: 100 model calls on a math task, 200 on a coding task. Going further takes more agents.</li>
+    <li>Budget constraints force collaboration to emerge: each agent gets at most 100 model calls on a math task and 200 on a coding task, so going further takes other agents.</li>
     <li>With no roles or workflows, swarms learn to spawn helpers, split work on a shared board and verify each other.</li>
     <li>A length penalty that charges long contexts superlinearly makes swarms shorter, and better at fixing real repositories.</li>
   </ul>
@@ -83,6 +83,7 @@ We start from a custom finetune (SFT) of NVIDIA’s Nemotron 3.5 Lightning and t
   <li><span><b>No structure, no hints.</b> No roles or workflows: agents only get functions to spawn, message and share a board.</span></li>
   <li><span><b>One shared workspace.</b> All agents work in one sandbox, so the swarm learns to manage its own resources.</span></li>
   <li><span><b>Two reward terms.</b> A success reward and a length penalty. Nothing rewards collaboration directly.</span></li>
+  <li><span><b>Budget constraints force collaboration to emerge.</b> Each agent has a hard cap on model calls: 100 on math, 200 on SWE. Going further takes other agents.</span></li>
 </ol>
 
 For a task rolled out as $$G$$ swarms, swarm $$i$$ receives one reward $$r_i$$, and its advantage is applied to every sampled token of every agent in it, founders, children and grandchildren alike:
@@ -93,7 +94,7 @@ $$
 
 Eight rollouts per task, 128 rollouts per step, asynchronous with 1,280–1,920 episodes in flight on 5 inference nodes and 1 trainer node. A format violation by any agent ends the episode at reward 0: the swarm is judged as a whole.
 
-### A hard budget for every agent
+### A hard budget that forces collaboration to emerge
 
 The reward never asks agents to cooperate. The budget is what pushes them to:
 
